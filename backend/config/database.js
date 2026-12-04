@@ -51,9 +51,9 @@ const cities = [
 
     // 4
     {
-        id:
-        name:
-        state:
+        id: "sf-ca",
+        name: "San Francisco",
+        state: "California",
         population:
         housing: {
             averageRent:
@@ -63,9 +63,9 @@ const cities = [
 
     // 5
     {
-        id:
-        name:
-        state:
+        id: "las-vegas-nv",
+        name: "Las Vegas",
+        state: Nevada,
         population:
         housing: {
             averageRent:
@@ -75,9 +75,9 @@ const cities = [
 
     // 6
     {
-        id:
-        name:
-        state:
+        id: "chicago-il",
+        name: "Chicago",
+        state: "Illinois",
         population:
         housing: {
             averageRent:
@@ -87,9 +87,9 @@ const cities = [
 
     // 7
     {
-        id:
-        name:
-        state:
+        id: "boston-ma",
+        name: "Boston",
+        state: "Massachusetts",
         population:
         housing: {
             averageRent:
@@ -99,9 +99,9 @@ const cities = [
 
     // 8
     {
-        id:
-        name:
-        state:
+        id: "atl-ga",
+        name: "Atlanta",
+        state: "Georgia",
         population:
         housing: {
             averageRent:
@@ -111,9 +111,9 @@ const cities = [
 
     // 9
     {
-        id:
-        name:
-        state:
+        id: "orleans-la",
+        name: "New Orleans",
+        state: "Louisiana",
         population:
         housing: {
             averageRent:
@@ -123,9 +123,9 @@ const cities = [
 
     // 10
     {
-        id:
-        name:
-        state:
+        id: "seattle-wa",
+        name: "Seattle",
+        state: "Washington",
         population:
         housing: {
             averageRent:
@@ -135,9 +135,9 @@ const cities = [
 
     // 11
     {
-        id:
-        name:
-        state:
+        id: "denver-co",
+        name: "Denver",
+        state: "Colorado",
         population:
         housing: {
             averageRent:
@@ -147,9 +147,9 @@ const cities = [
 
     // 12
     {
-        id:
-        name:
-        state:
+        id: "austin-tx"
+        name: "Austin",
+        state: "Texas",
         population:
         housing: {
             averageRent:
@@ -159,9 +159,9 @@ const cities = [
 
     // 13
     {
-        id:
-        name:
-        state:
+        id: "dallas",
+        name: "Dallas",
+        state: "Texas",
         population:
         housing: {
             averageRent:
@@ -171,9 +171,9 @@ const cities = [
 
     // 14
     {
-        id:
-        name:
-        state:
+        id: "honolulu-hi",
+        name: "Honolulu",
+        state: "Hawaii",
         population:
         housing: {
             averageRent:
@@ -183,9 +183,9 @@ const cities = [
 
     // 15
     {
-        id:
-        name:
-        state:
+        id: "anchorage-al",
+        name: "Anchorage",
+        state: "Alaska",
         population:
         housing: {
             averageRent:
@@ -195,9 +195,9 @@ const cities = [
 
     // 16
     {
-        id:
-        name:
-        state:
+        id: "sandiego-ca",
+        name: "San Diego",
+        state: "California",
         population:
         housing: {
             averageRent:
@@ -207,9 +207,9 @@ const cities = [
 
     // 17
     {
-        id:
-        name:
-        state:
+        id: "portland-or",
+        name: "Portland",
+        state: "Oregon",
         population:
         housing: {
             averageRent:
@@ -219,9 +219,9 @@ const cities = [
 
     // 18
     {
-        id:
-        name:
-        state:
+        id: "dc-md",
+        name: "Washington D.C",
+        state: "Maryland",
         population:
         housing: {
             averageRent:
@@ -231,9 +231,9 @@ const cities = [
 
     // 19
     {
-        id:
-        name:
-        state:
+        id: "philadelphia-pa",
+        name: "Philadelphia",
+        state: "Pennsylvania",
         population:
         housing: {
             averageRent:
@@ -243,9 +243,9 @@ const cities = [
 
     // 20
     {
-        id:
-        name:
-        state:
+        id: "detroit-mi",
+        name: "Detroit",
+        state: "Michigan",
         population:
         housing: {
             averageRent:
@@ -255,9 +255,9 @@ const cities = [
 
     // 21
     {
-        id:
-        name:
-        state:
+        id: "nashville-tn",
+        name: "Nashville",
+        state: "Tennessee",
         population:
         housing: {
             averageRent:
@@ -267,9 +267,9 @@ const cities = [
 
     // 22
     {
-        id:
-        name:
-        state:
+        id: "pittsburgh-pa",
+        name: "Pittsburgh",
+        state: "Pennsylvania",
         population:
         housing: {
             averageRent:
@@ -279,9 +279,9 @@ const cities = [
 
     // 23
     {
-        id:
-        name:
-        state:
+        id: "orlando-fl",
+        name: "Orlando",
+        state: "Florida",
         population:
         housing: {
             averageRent:
@@ -291,9 +291,9 @@ const cities = [
 
     // 24
     {
-        id:
-        name:
-        state:
+        id: "jacksonville-fl",
+        name: "Jacksonville",
+        state: "Florida",
         population:
         housing: {
             averageRent:
@@ -303,9 +303,21 @@ const cities = [
 
     // 25
     {
-        id:
-        name:
-        state:
+        id: "richmond-va",
+        name: "Richmond",
+        state: "Virginia",
+        population:
+        housing: {
+            averageRent:
+            medianHome:
+        }
+    }
+
+    // 26
+    {
+        id: "houston-tx",
+        name: "Houston",
+        state: "Texas",
         population:
         housing: {
             averageRent:
