@@ -53,7 +53,7 @@ const cities = [
         population: 3898747,
         housing: {
             averageRent: 2192,
-            medianHome:
+            medianHome: 926192
         },
         employment: {
             rate: "62.4",
@@ -69,7 +69,7 @@ const cities = [
         population: 826079,
         housing: {
             averageRent: 3603,
-            medianHome: 
+            medianHome: 1483668
         },
          employment: {
             rate: "64.0%",
@@ -85,7 +85,7 @@ const cities = [
         population: 679817,
         housing: {
             averageRent: 1245,
-            medianHome:
+            medianHome: 413873
         },
         employment: {
             rate: "61.8%",
@@ -101,7 +101,7 @@ const cities = [
         population: 2746388,
         housing: {
             averageRent: 2058,
-            medianHome: 
+            medianHome: 336918
         },
         employment: {
             rate: "63.6%",
@@ -114,10 +114,10 @@ const cities = [
         id: "boston-ma",
         name: "Boston",
         state: "Massachusetts",
-        population: 675647
+        population: 675647,
         housing: {
             averageRent: 3534,
-            medianHome: 101797
+            medianHome: 772405
         },
         employment: {
             rate: "66.6%",
@@ -131,10 +131,10 @@ const cities = [
         id: "atl-ga",
         name: "Atlanta",
         state: "Georgia",
-        population: 498715
+        population: 498715,
         housing: {
             averageRent: 1635,
-            medianHome:
+            medianHome: 377969
         },
         employment: {
             rate: "68.1%",
@@ -150,7 +150,7 @@ const cities = [
         population: 362154,
         housing: {
             averageRent: 1269,
-            medianHome:
+            medianHome: 242495
         },
         employment: {
             rate: "60.8%",
@@ -166,7 +166,7 @@ const cities = [
         population: 784777,
         housing: {
             averageRent: 2083,
-            medianHome:
+            medianHome: 818393
         },
         employment: {
             rate: "69.7%",
@@ -182,7 +182,7 @@ const cities = [
         population: 740613,
         housing: {
             averageRent: 1597,
-            medianHome:
+            medianHome: 517745
         },
         employment: {
             rate: "70.6%",
@@ -198,7 +198,7 @@ const cities = [
         population: 1002632,
         housing: {
             averageRent: 1411,
-            medianHome:
+            medianHome: 488880
         },
         employment: {
             rate: "71.9%",
@@ -214,7 +214,7 @@ const cities = [
         population: 1329491,
         housing: {
             averageRent: 1400,
-            medianHome:
+            medianHome: 302485
         },
         employment: {
             rate: "65.5%",
@@ -230,7 +230,7 @@ const cities = [
         population: 988703,
         housing: {
             averageRent: 1760,
-            medianHome:
+            medianHome: 780799
         },
         employment: {
             rate: "57.4%",
@@ -246,7 +246,7 @@ const cities = [
         population: 291247,
         housing: {
             averageRent: 1365,
-            medianHome:
+            medianHome: 419377
         },
         employment: {
             rate: "60.7%",
@@ -262,7 +262,7 @@ const cities = [
         population: 1406106,
         housing: {
             averageRent: 2424,
-            medianHome:
+            medianHome: 980476
         },
         employment: {
             rate: "60.3%",
@@ -278,7 +278,7 @@ const cities = [
         population: 635109,
         housing: {
             averageRent: 1524,
-            medianHome:
+            medianHome: 518803
         },
         employment: {
             rate: "65.4%",
@@ -294,7 +294,7 @@ const cities = [
         population: 693645,
         housing: {
             averageRent: 2302,
-            medianHome:
+            medianHome: 566709
         },
         employment: {
             rate: "65.1%",
@@ -310,7 +310,7 @@ const cities = [
         population: 1574281,
         housing: {
             averageRent: 1767,
-            medianHome:
+            medianHome: 230400
         },
         employment: {
             rate: "63.6%",
@@ -323,10 +323,10 @@ const cities = [
         id: "detroit-mi",
         name: "Detroit",
         state: "Michigan",
-        population: 649095
+        population: 649095,
         housing: {
             averageRent: 1126,
-            medianHome:
+            medianHome: 74983
         },
         employment: {
             rate: "49.7%",
@@ -342,7 +342,7 @@ const cities = [
         population: 721074,
         housing: {
             averageRent: 1667,
-            medianHome:
+            medianHome: 423527
         },
         employment: {
             rate: "72.2%",
@@ -358,7 +358,7 @@ const cities = [
         population: 302971,
         housing: {
             averageRent: 1429,
-            medianHome:
+            medianHome: 233435
         },
         employment: {
             rate: "63.4%",
@@ -374,7 +374,7 @@ const cities = [
         population: 319758,
         housing: {
             averageRent: 1568,
-            medianHome:
+            medianHome: 370483
         },
         employment: {
             rate: "72.2%",
@@ -390,7 +390,7 @@ const cities = [
         population: 1017689,
         housing: {
             averageRent: 1303,
-            medianHome:
+            medianHome: 283673
         },
         employment: {
             rate: "60.5%",
@@ -406,7 +406,7 @@ const cities = [
         population: 237257,
         housing: {
             averageRent: 1426,
-            medianHome:
+            medianHome: 359807
         },
         employment: {
             rate: "69.8%",
@@ -422,7 +422,7 @@ const cities = [
         population: 2304580,
         housing: {
             averageRent: 1172,
-            medianHome:
+            medianHome: 257990
         },
         employment: {
             rate: "63.7%",
