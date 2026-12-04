@@ -23,6 +23,10 @@ const cities = [
         housing: {
             averageRent: 2244,
             medianHome: 584741,
+        },
+        employment: {
+            rate: "65.0%",
+            medianIncome: 71368
         }
     },
     // 2
@@ -34,6 +38,10 @@ const cities = [
         housing: {
             averageRent: 4227,
             medianHome: 827886,
+        },
+        employment: {
+            rate: "59.4%",
+            medianIncome: 83778
         }
     }
 
@@ -46,6 +54,10 @@ const cities = [
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "62.4",
+            medianIncome: 83226
         }
     }
 
@@ -54,10 +66,14 @@ const cities = [
         id: "sf-ca",
         name: "San Francisco",
         state: "California",
-        population:
+        population: 826079,
         housing: {
             averageRent:
-            medianHome:
+            medianHome: 
+        },
+         employment: {
+            rate: "64.0%",
+            medianIncome: 141519
         }
     }
 
@@ -66,10 +82,14 @@ const cities = [
         id: "las-vegas-nv",
         name: "Las Vegas",
         state: Nevada,
-        population:
+        population: 679817,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "61.8%",
+            medianIncome: 84288
         }
     }
 
@@ -78,10 +98,14 @@ const cities = [
         id: "chicago-il",
         name: "Chicago",
         state: "Illinois",
-        population:
+        population: 2746388,
         housing: {
             averageRent:
-            medianHome:
+            medianHome: 
+        },
+        employment: {
+            rate: "63.6%",
+            medianIncome: 82429
         }
     }
 
@@ -90,11 +114,16 @@ const cities = [
         id: "boston-ma",
         name: "Boston",
         state: "Massachusetts",
-        population:
+        population: 675647
         housing: {
             averageRent:
-            medianHome:
+            medianHome: 101797
+        },
+        employment: {
+            rate: "66.6%",
+            medianIncome: 101797
         }
+        
     }
 
     // 8
@@ -102,10 +131,14 @@ const cities = [
         id: "atl-ga",
         name: "Atlanta",
         state: "Georgia",
-        population:
+        population: 498715
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "68.1%",
+            medianIncome: 92217
         }
     }
 
@@ -114,10 +147,14 @@ const cities = [
         id: "orleans-la",
         name: "New Orleans",
         state: "Louisiana",
-        population:
+        population: 362154,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "60.8%",
+            medianIncome: 66464
         }
     }
 
@@ -126,10 +163,14 @@ const cities = [
         id: "seattle-wa",
         name: "Seattle",
         state: "Washington",
-        population:
+        population: 784777,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "69.7%",
+            medianIncome: 122809
         }
     }
 
@@ -138,10 +179,14 @@ const cities = [
         id: "denver-co",
         name: "Denver",
         state: "Colorado",
-        population:
+        population: 740613,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "70.6%",
+            medianIncome: 94718
         }
     }
 
@@ -150,10 +195,14 @@ const cities = [
         id: "austin-tx"
         name: "Austin",
         state: "Texas",
-        population:
+        population: 1002632,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "71.9%",
+            medianIncome: 93706
         }
     }
 
@@ -162,10 +211,14 @@ const cities = [
         id: "dallas",
         name: "Dallas",
         state: "Texas",
-        population:
+        population: 1329491,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "65.5%",
+            medianIncome: 73383
         }
     }
 
@@ -174,10 +227,14 @@ const cities = [
         id: "honolulu-hi",
         name: "Honolulu",
         state: "Hawaii",
-        population:
+        population: 988703,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "57.4%",
+            medianIncome: 106195
         }
     }
 
@@ -186,10 +243,14 @@ const cities = [
         id: "anchorage-al",
         name: "Anchorage",
         state: "Alaska",
-        population:
+        population: 291247
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "60.7%",
+            medianIncome: 103284
         }
     }
 
@@ -198,10 +259,14 @@ const cities = [
         id: "sandiego-ca",
         name: "San Diego",
         state: "California",
-        population:
+        population: 1406106,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "60.3%",
+            medianIncome: 113912
         }
     }
 
@@ -210,10 +275,14 @@ const cities = [
         id: "portland-or",
         name: "Portland",
         state: "Oregon",
-        population:
+        population: 635109,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "65.4%",
+            medianIncome: 84916
         }
     }
 
@@ -222,10 +291,14 @@ const cities = [
         id: "dc-md",
         name: "Washington D.C",
         state: "Maryland",
-        population:
+        population: 693645,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "65.1%",
+            medianIncome: 109505
         }
     }
 
@@ -234,10 +307,14 @@ const cities = [
         id: "philadelphia-pa",
         name: "Philadelphia",
         state: "Pennsylvania",
-        population:
+        population: 1574281
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "63.6%",
+            medianIncome: 67398
         }
     }
 
@@ -246,10 +323,14 @@ const cities = [
         id: "detroit-mi",
         name: "Detroit",
         state: "Michigan",
-        population:
+        population: 649095
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "49.7%",
+            medianIncome: 40888
         }
     }
 
@@ -258,10 +339,14 @@ const cities = [
         id: "nashville-tn",
         name: "Nashville",
         state: "Tennessee",
-        population:
+        population: 721074,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "72.2%",
+            medianIncome: 84335
         }
     }
 
@@ -270,10 +355,14 @@ const cities = [
         id: "pittsburgh-pa",
         name: "Pittsburgh",
         state: "Pennsylvania",
-        population:
+        population: 302971,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "63.4%",
+            medianIncome: 63695
         }
     }
 
@@ -282,10 +371,14 @@ const cities = [
         id: "orlando-fl",
         name: "Orlando",
         state: "Florida",
-        population:
+        population: 319758,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "72.2%",
+            medianIncome: 72336
         }
     }
 
@@ -294,10 +387,14 @@ const cities = [
         id: "jacksonville-fl",
         name: "Jacksonville",
         state: "Florida",
-        population:
+        population: 1017689,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "60.5%",
+            medianIncome: 73336
         }
     }
 
@@ -306,10 +403,14 @@ const cities = [
         id: "richmond-va",
         name: "Richmond",
         state: "Virginia",
-        population:
+        population: 237257,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "69.8%",
+            medianIncome: 76249
         }
     }
 
@@ -318,10 +419,14 @@ const cities = [
         id: "houston-tx",
         name: "Houston",
         state: "Texas",
-        population:
+        population: 2304580,
         housing: {
             averageRent:
             medianHome:
+        },
+        employment: {
+            rate: "63.7%",
+            medianIncome: 69942
         }
     }
 ]
