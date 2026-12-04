@@ -52,7 +52,7 @@ const cities = [
         state: "California",
         population: 3898747,
         housing: {
-            averageRent:
+            averageRent: 2192,
             medianHome:
         },
         employment: {
@@ -68,7 +68,7 @@ const cities = [
         state: "California",
         population: 826079,
         housing: {
-            averageRent:
+            averageRent: 3603,
             medianHome: 
         },
          employment: {
@@ -84,7 +84,7 @@ const cities = [
         state: Nevada,
         population: 679817,
         housing: {
-            averageRent:
+            averageRent: 1245,
             medianHome:
         },
         employment: {
@@ -100,7 +100,7 @@ const cities = [
         state: "Illinois",
         population: 2746388,
         housing: {
-            averageRent:
+            averageRent: 2058,
             medianHome: 
         },
         employment: {
@@ -116,7 +116,7 @@ const cities = [
         state: "Massachusetts",
         population: 675647
         housing: {
-            averageRent:
+            averageRent: 3534,
             medianHome: 101797
         },
         employment: {
@@ -133,7 +133,7 @@ const cities = [
         state: "Georgia",
         population: 498715
         housing: {
-            averageRent:
+            averageRent: 1635,
             medianHome:
         },
         employment: {
@@ -149,7 +149,7 @@ const cities = [
         state: "Louisiana",
         population: 362154,
         housing: {
-            averageRent:
+            averageRent: 1269,
             medianHome:
         },
         employment: {
@@ -165,7 +165,7 @@ const cities = [
         state: "Washington",
         population: 784777,
         housing: {
-            averageRent:
+            averageRent: 2083,
             medianHome:
         },
         employment: {
@@ -181,7 +181,7 @@ const cities = [
         state: "Colorado",
         population: 740613,
         housing: {
-            averageRent:
+            averageRent: 1597,
             medianHome:
         },
         employment: {
@@ -192,12 +192,12 @@ const cities = [
 
     // 12
     {
-        id: "austin-tx"
+        id: "austin-tx",
         name: "Austin",
         state: "Texas",
         population: 1002632,
         housing: {
-            averageRent:
+            averageRent: 1411,
             medianHome:
         },
         employment: {
@@ -213,7 +213,7 @@ const cities = [
         state: "Texas",
         population: 1329491,
         housing: {
-            averageRent:
+            averageRent: 1400,
             medianHome:
         },
         employment: {
@@ -229,7 +229,7 @@ const cities = [
         state: "Hawaii",
         population: 988703,
         housing: {
-            averageRent:
+            averageRent: 1760,
             medianHome:
         },
         employment: {
@@ -240,12 +240,12 @@ const cities = [
 
     // 15
     {
-        id: "anchorage-al",
+        id: "anchorage-ak",
         name: "Anchorage",
         state: "Alaska",
-        population: 291247
+        population: 291247,
         housing: {
-            averageRent:
+            averageRent: 1365,
             medianHome:
         },
         employment: {
@@ -261,7 +261,7 @@ const cities = [
         state: "California",
         population: 1406106,
         housing: {
-            averageRent:
+            averageRent: 2424,
             medianHome:
         },
         employment: {
@@ -277,7 +277,7 @@ const cities = [
         state: "Oregon",
         population: 635109,
         housing: {
-            averageRent:
+            averageRent: 1524,
             medianHome:
         },
         employment: {
@@ -293,7 +293,7 @@ const cities = [
         state: "Maryland",
         population: 693645,
         housing: {
-            averageRent:
+            averageRent: 2302,
             medianHome:
         },
         employment: {
@@ -307,9 +307,9 @@ const cities = [
         id: "philadelphia-pa",
         name: "Philadelphia",
         state: "Pennsylvania",
-        population: 1574281
+        population: 1574281,
         housing: {
-            averageRent:
+            averageRent: 1767,
             medianHome:
         },
         employment: {
@@ -325,7 +325,7 @@ const cities = [
         state: "Michigan",
         population: 649095
         housing: {
-            averageRent:
+            averageRent: 1126,
             medianHome:
         },
         employment: {
@@ -341,7 +341,7 @@ const cities = [
         state: "Tennessee",
         population: 721074,
         housing: {
-            averageRent:
+            averageRent: 1667,
             medianHome:
         },
         employment: {
@@ -357,7 +357,7 @@ const cities = [
         state: "Pennsylvania",
         population: 302971,
         housing: {
-            averageRent:
+            averageRent: 1429,
             medianHome:
         },
         employment: {
@@ -373,7 +373,7 @@ const cities = [
         state: "Florida",
         population: 319758,
         housing: {
-            averageRent:
+            averageRent: 1568,
             medianHome:
         },
         employment: {
@@ -389,7 +389,7 @@ const cities = [
         state: "Florida",
         population: 1017689,
         housing: {
-            averageRent:
+            averageRent: 1303,
             medianHome:
         },
         employment: {
@@ -405,7 +405,7 @@ const cities = [
         state: "Virginia",
         population: 237257,
         housing: {
-            averageRent:
+            averageRent: 1426,
             medianHome:
         },
         employment: {
@@ -421,7 +421,7 @@ const cities = [
         state: "Texas",
         population: 2304580,
         housing: {
-            averageRent:
+            averageRent: 1172,
             medianHome:
         },
         employment: {
