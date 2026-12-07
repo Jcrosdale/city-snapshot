@@ -1,5 +1,6 @@
 // Import Express
 const express = require('express')
+const cities = require('./config/database.js')
 const app = express()
 
 // Import Passport
@@ -23,15 +24,19 @@ app.use('/users', userRoutes);
 // // Connect To Database
 // connectDB();
 
-// // Endpoints 
-// app.get('/', (req, res) => {
-    
-// })
+// Endpoints 
 
-// app.get('/api/:cityName', (req, res) => {
-//     console.log(req.params.cityName)
-//     res.json(cities)
-// })
+// Parse incoming JSON data
+app.use(express.json());
+
+app.get('/', (req, res) => {
+    
+})
+
+app.get('/api/:cityName', (req, res) => {
+    console.log(req.params.cityName)
+    res.json(cities)
+})
 
 app.listen(PORT, () => {
     console.log(`The server is running on ${PORT}.`)

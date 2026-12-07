@@ -43,7 +43,7 @@ const cities = [
             rate: "59.4%",
             medianIncome: 83778
         }
-    }
+    },
 
     // 3
     {
@@ -59,7 +59,7 @@ const cities = [
             rate: "62.4",
             medianIncome: 83226
         }
-    }
+    },
 
     // 4
     {
@@ -75,13 +75,13 @@ const cities = [
             rate: "64.0%",
             medianIncome: 141519
         }
-    }
+    },
 
     // 5
     {
         id: "las-vegas-nv",
         name: "Las Vegas",
-        state: Nevada,
+        state: "Nevada",
         population: 679817,
         housing: {
             averageRent: 1245,
@@ -91,7 +91,7 @@ const cities = [
             rate: "61.8%",
             medianIncome: 84288
         }
-    }
+    },
 
     // 6
     {
@@ -107,7 +107,7 @@ const cities = [
             rate: "63.6%",
             medianIncome: 82429
         }
-    }
+    },
 
     // 7
     {
@@ -124,7 +124,7 @@ const cities = [
             medianIncome: 101797
         }
         
-    }
+    },
 
     // 8
     {
@@ -140,7 +140,7 @@ const cities = [
             rate: "68.1%",
             medianIncome: 92217
         }
-    }
+    },
 
     // 9
     {
@@ -156,7 +156,7 @@ const cities = [
             rate: "60.8%",
             medianIncome: 66464
         }
-    }
+    },
 
     // 10
     {
@@ -172,7 +172,7 @@ const cities = [
             rate: "69.7%",
             medianIncome: 122809
         }
-    }
+    },
 
     // 11
     {
@@ -188,7 +188,7 @@ const cities = [
             rate: "70.6%",
             medianIncome: 94718
         }
-    }
+    },
 
     // 12
     {
@@ -204,7 +204,7 @@ const cities = [
             rate: "71.9%",
             medianIncome: 93706
         }
-    }
+    },
 
     // 13
     {
@@ -220,7 +220,7 @@ const cities = [
             rate: "65.5%",
             medianIncome: 73383
         }
-    }
+    },
 
     // 14
     {
@@ -236,7 +236,7 @@ const cities = [
             rate: "57.4%",
             medianIncome: 106195
         }
-    }
+    },
 
     // 15
     {
@@ -252,7 +252,7 @@ const cities = [
             rate: "60.7%",
             medianIncome: 103284
         }
-    }
+    },
 
     // 16
     {
@@ -268,7 +268,7 @@ const cities = [
             rate: "60.3%",
             medianIncome: 113912
         }
-    }
+    },
 
     // 17
     {
@@ -284,7 +284,7 @@ const cities = [
             rate: "65.4%",
             medianIncome: 84916
         }
-    }
+    },
 
     // 18
     {
@@ -300,7 +300,7 @@ const cities = [
             rate: "65.1%",
             medianIncome: 109505
         }
-    }
+    },
 
     // 19
     {
@@ -316,7 +316,7 @@ const cities = [
             rate: "63.6%",
             medianIncome: 67398
         }
-    }
+    },
 
     // 20
     {
@@ -332,7 +332,7 @@ const cities = [
             rate: "49.7%",
             medianIncome: 40888
         }
-    }
+    },
 
     // 21
     {
@@ -348,7 +348,7 @@ const cities = [
             rate: "72.2%",
             medianIncome: 84335
         }
-    }
+    },
 
     // 22
     {
@@ -364,7 +364,7 @@ const cities = [
             rate: "63.4%",
             medianIncome: 63695
         }
-    }
+    },
 
     // 23
     {
@@ -380,7 +380,7 @@ const cities = [
             rate: "72.2%",
             medianIncome: 72336
         }
-    }
+    },
 
     // 24
     {
@@ -396,7 +396,7 @@ const cities = [
             rate: "60.5%",
             medianIncome: 73336
         }
-    }
+    },
 
     // 25
     {
@@ -412,7 +412,7 @@ const cities = [
             rate: "69.8%",
             medianIncome: 76249
         }
-    }
+    },
 
     // 26
     {
