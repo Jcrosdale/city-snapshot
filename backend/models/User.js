@@ -26,3 +26,25 @@ const UserSchema = new mongoose.Schema({
 });
 
 // Pre-save middleware to create password
+UserSchema.pre("save", async function(next) {
+    console.log("Initial Password: " + this.password)
+
+    // If there's a password and it's a new document or password was modified
+    if (this.password && this.isNew || this.isModified("password")) {
+        // Salt rounds = cost factor, controls how much time is needed to calculate a single bcrypt hash
+        const saltRounds = 10;
+
+        // Encrypt password before storing/submitting
+        this.password = await bcrypt.hash(this.password, saltRounds);
+        console.log("Hashed Password: "+this.password)
+    }
+});
+
+// Compare incoming password with hashed password
+UserSchema.methods.isCorrectPassword = async function (password) {
+    return bcrypt.compare(password, this.password);
+};
+
+const User = model("User", userSchema);
+
+export default User;
