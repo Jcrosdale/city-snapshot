@@ -1,6 +1,6 @@
-const Task = require('../models/Task')
+import Task from '../models/Task.js'
 
-module.exports = {
+const TaskController = {
     getTasks: async (req, res)=> {
         console.log(req.user)
         try {
@@ -11,7 +11,7 @@ module.exports = {
             console.log(err)
         }
     },
-    createTodo: async (req, res) => {
+    createTask: async (req, res) => {
         try{
             await Task.create({task: req.body.taskItem, completed: false, userId: req.user.id})
             console.log('Task has been added!')
@@ -29,9 +29,9 @@ module.exports = {
             console.log(err)
         }
     },
-    markPending: async (req, res) => {
+    markInProgress: async (req, res) => {
         try{
-            await Todo.findOneAndUpdate({_id:req.body.todoIdFromJSFile}, {
+            await Task.findOneAndUpdate({_id:req.body.todoIdFromJSFile}, {
                 completed: false
             })
             console.log('Marked In Progress')
@@ -51,3 +51,5 @@ module.exports = {
         }
     }
 }
+
+export default TaskController

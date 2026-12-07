@@ -1,24 +1,25 @@
 // Import Express
-const express = require('express')
-const cities = require('./config/database.js')
+import express from 'express'
+import cities from './config/database.js'
 const app = express()
 
 // Import Passport
-const passport = require('passport')
-require('./config/passport.js')(passport);
+import passport from 'passport'
 
 // Import Strategy
-const LocalStrategy = require('passport-local').Strategy
+import { Strategy as LocalStrategy } from 'passport-local'
 
 // Mongoose
-const mongoose = require('mongoose')
+import mongoose from 'mongoose'
 
-const connectDB = require('./config/database');
-const PORT = process.env.PORT || 4000
+const PORT = process.env.PORT || 400
 
 app.use(passport.initialize())
 
-const userRoutes = require('./routes/userRoutes')
+import userRoutes from './routes/userRoutes.js'
+import mainRoutes from './routes/mainRoutes.js'
+
+app.use('/', mainRoutes);
 app.use('/users', userRoutes);
 
 // // Connect To Database

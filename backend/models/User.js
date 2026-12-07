@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose, {model} from "mongoose";
 
 const UserSchema = new mongoose.Schema({
     username: {
@@ -45,6 +45,6 @@ UserSchema.methods.isCorrectPassword = async function (password) {
     return bcrypt.compare(password, this.password);
 };
 
-const User = model("User", userSchema);
+const User = model("User", UserSchema);
 
 export default User;

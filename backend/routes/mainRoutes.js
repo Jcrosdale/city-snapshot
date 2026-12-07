@@ -1,12 +1,13 @@
-const express = require('express')
+import express from 'express'
 const router = express.Router()
-const authController = require('../controllers/auth')
-const { ensureAuth } = require('../middleware/auth')
+import authController from '../controllers/auth.js'
+import ensureAuth from '../middleware/auth.js'
+import TaskController from '../controllers/taskController.js'
 
 router.get('/login', authController.getLogin)
 router.post('/login', authController.postLogin)
 router.post('/logout', authController.logout)
-router.get('/signup', authController.getSignup)
-router.post('/signup', authController.postSignup)
+router.get('/registration', authController.getRegistration)
+router.post('/registration', authController.postRegistration)
 
-module.exports = router
+export default router
