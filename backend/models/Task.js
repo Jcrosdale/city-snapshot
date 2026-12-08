@@ -1,9 +1,12 @@
 import mongoose from "mongoose";
 
 const taskSchema = new mongoose.Schema({
-    description: {
+    title: {
         type: String,
         required: true
+    },
+    description: {
+        type: String,
     },
     status: {
         type: String,

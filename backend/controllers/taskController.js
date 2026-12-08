@@ -1,55 +1,84 @@
 import Task from '../models/Task.js'
 
 const TaskController = {
-    getTasks: async (req, res)=> {
-        console.log(req.user)
+
+    // Retrieve tasks
+    getTasks: async (req, res) => {
         try {
-            const todoItems = await Task.find({userId:req.user.id})
-            const itemsLeft = await Task.countDocuments({userId:req.user.id, completed: false})
-            res.render('todos.ejs', {todos: todoItems, left: itemsLeft, user: req.user})
+            const tasks = await Task.find({ project: req.params.projectId })
+            res.status(200).json(tasks);
         }catch(err){
-            console.log(err)
+            res.status(500).json({ message: err.message });
         }
     },
+
+    // Create task
     createTask: async (req, res) => {
         try{
-            await Task.create({task: req.body.taskItem, completed: false, userId: req.user.id})
-            console.log('Task has been added!')
-            res.redirect('/tasks')
+            const task = await Task.create({
+                title: req.body.title, 
+                description: req.body.description,
+                status: req.body.status || 'To Do',
+                project: req.params.projectId
+            });
+            res.status(201).json(task);
         }catch(err){
-            console.log(err)
+            res.status(500).json({ message: err.message });
         }
     },
+    
+    // Mark tasks as done
     markDone: async (req, res) => {
         try{
-            await Task.findOneAndUpdate({_id:req.body.taskIdFromJSFile}, {completed: true})
-            console.log('Marked Done')
-            res.json('Marked Done')
-        }catch(err){
-            console.log(err)
+            const task = await Task.findOneAndUpdate(
+                req.params.taskId,
+                { status: 'Done' },
+                { new: true, runValidators: true}
+            );
+
+            if (!task) {
+                return res.status(404).json({ message: 'Task not found' });
+            }
+
+            res.status(200).json(task);
+        } catch(err) {
+            res.status(500).json({ message: err.message });
         }
     },
+
+    // Mark task as in progress
     markInProgress: async (req, res) => {
-        try{
-            await Task.findOneAndUpdate({_id:req.body.todoIdFromJSFile}, {
-                completed: false
-            })
-            console.log('Marked In Progress')
-            res.json('Marked In Progress')
-        }catch(err){
-            console.log(err)
+        try {
+            const task = await Task.findOneAndUpdate(
+                req.params.taskId,
+                { status: 'In Progress' },
+                { new: true, runValidators: true }
+            );
+
+            if (!task) {
+                return res.status(404).json({ message: 'Task not found' });
+            }
+
+            res.status(200).json(task);
+        } catch(err) {
+            res.status(500).json({ message: err.message });
         }
     },
+
+    // Delete a task
     deleteTask: async (req, res) => {
-        console.log(req.body.taskIdFromJSFile)
         try{
-            await Task.findOneAndDelete({_id:req.body.taskIdFromJSFile})
-            console.log('Deleted Task')
-            res.json('Deleted Task')
-        }catch(err){
-            console.log(err)
+            const task = await Task.findOneAndDelete(req.params.taskId);
+
+            if (!task) {
+                return res.status(404).json({ message: 'Task not found' });
+            }
+            
+            res.status(200).json({ message: 'Task deleted successfully' });
+        }catch (err) {
+            res.status(500).json({ message: err.message });
         }
     }
-}
+};
 
-export default TaskController
+export default TaskController;

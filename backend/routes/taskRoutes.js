@@ -1,11 +1,11 @@
 import express from 'express'
-const router = express.Router()
 import taskController from '../controllers/taskController.js'
-import ensureAuth from '../middleware/auth.js'
+
+const router = express.Router();
 
 router.get('/', ensureAuth, taskController.getTasks)
 
-router.post('/createTask', taskController.createTask)
+router.post('/tasks', taskController.createTask)
 
 router.put('/markDone', taskController.markDone)
 
