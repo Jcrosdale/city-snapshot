@@ -1,6 +1,8 @@
 // Import Express
 import express from 'express'
-import cities, {findById} from './config/database.js'
+import cityRoutes from './routes/cityRoutes.js'
+
+//import cities, {findById} from './config/database.js'
 
 // Import Passport
 //import passport from 'passport'
@@ -25,19 +27,25 @@ const PORT = process.env.PORT || 4000
 
 //app.use(passport.initialize())
 
-app.get('/', (req, res) => {
-    res.send('Database is running.')
-})
+// app.get('/', (req, res) => {
+//     res.send('Database is running.')
+// })
 
-app.get('/api/:cityName', (req, res) => {
-    const city = findById(req.params.cityName);
+// app.get('/api/cities', (req, res) => {
+//     res.status(200).json(cities)
+// })
 
-    if (!city) {
-        return res.status(404).json({ message: "City not found" })
-    }
+// app.get('/api/cities/:cityId', (req, res) => {
+//     const city = findById(req.params.cityId);
 
-    return res.status(200).json(city)
-})
+//     if (!city) {
+//         return res.status(404).json({ message: "City not found" })
+//     }
+
+//     return res.status(200).json(city)
+// })
+
+app.use('/', cityRoutes);
 
 app.listen(PORT, () => {
     console.log(`The server is running on http://localhost:${PORT}`)
