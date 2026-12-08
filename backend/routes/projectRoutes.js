@@ -32,14 +32,38 @@ router.get('/projects', async(req, res) => {
 })
 
 // Retrieve single project
-router.get('/projects/:projectId', (req, res) => {
-    res.send
+router.get('/projects/:projectId', async(req, res) => {
+    try {
+        const project = await Project.findById(req.params.projectId);
+
+        if (!project) {
+            return res.status(404).json({ message: 'Project not found' });
+        }
+
+        res.status(200).json(project);
+    } catch (err) {
+        res.status(500).json({ message: err.message })
+    }
 })
 
 // Update project
-router.put('/projects/:projectId', (req, res) => {
+router.put('/projects/:projectId', async (req, res) => {
+    try {
+        const project = await Project.findByIdAndUpdate(
+            req.params.projectId,
+            req.body,
+            { new: true, runValidators: true}
+        );
 
-})
+        if (!project) {
+            return res.status(404).json({ message: 'Project not found' });
+        }
+
+        res.status(200).json(project);
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+});
 
 // Delete project
 router.delete('/projects/:projectId', (req, res) => {
