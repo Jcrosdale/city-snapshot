@@ -31,7 +31,7 @@ const TaskController = {
     markDone: async (req, res) => {
         try{
             const task = await Task.findOneAndUpdate(
-                req.params.taskId,
+                { _id: req.params.taskId },
                 { status: 'Done' },
                 { new: true, runValidators: true}
             );
@@ -49,7 +49,7 @@ const TaskController = {
     // Mark task as in progress
     markInProgress: async (req, res) => {
         try {
-            const task = await Task.findOneAndUpdate(
+            const task = await Task.findByIdAndUpdate(
                 req.params.taskId,
                 { status: 'In Progress' },
                 { new: true, runValidators: true }

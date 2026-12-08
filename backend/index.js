@@ -5,6 +5,7 @@ dotenv.config();
 
 import cityRoutes from './routes/cityRoutes.js'
 import projectRoutes from './routes/projectRoutes.js'
+import taskRoutes from './routes/taskRoutes.js'
 
 // Import Passport
 //import passport from 'passport'
@@ -35,6 +36,7 @@ app.use(express.json());
 
 app.use('/', cityRoutes);
 app.use('/', projectRoutes);
+app.use('/', taskRoutes);
 
 app.listen(PORT, () => {
     console.log(`The server is running on http://localhost:${PORT}`)

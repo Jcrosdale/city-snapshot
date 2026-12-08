@@ -1,6 +1,7 @@
 // Import
 import express from 'express'
 import Project from '../models/Project.js'
+import Task from '../models/Task.js'
 
 const router = express.Router()
 
@@ -73,6 +74,9 @@ router.delete('/projects/:projectId', async(req, res) => {
         if (!project) {
             return res.status(404).json({ message: 'Project not found' });
         }
+
+        await Task.deleteMany({ project: project._id });
+        await Project.findByIdAndDelete(req.params.projectId);
 
         res.status(200).json({ message: 'Project deleted successfully' });
     } catch (err) {

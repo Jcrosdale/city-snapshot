@@ -1,16 +1,16 @@
 import express from 'express'
-import taskController from '../controllers/taskController.js'
+import TaskController from '../controllers/taskController.js'
 
 const router = express.Router();
 
-router.get('/', ensureAuth, taskController.getTasks)
+router.get('/projects/:projectId/tasks', TaskController.getTasks);
 
-router.post('/tasks', taskController.createTask)
+router.post('/projects/:projectId/tasks', TaskController.createTask);
 
-router.put('/markDone', taskController.markDone)
+router.put('/tasks/:taskId/done', TaskController.markDone);
 
-router.put('/markInProgress', taskController.markInProgress)
+router.put('/tasks/:taskId/in-progress', TaskController.markInProgress);
 
-router.delete('/deleteTask', taskController.deleteTask)
+router.delete('/tasks/:taskId', TaskController.deleteTask);
 
 export default router
