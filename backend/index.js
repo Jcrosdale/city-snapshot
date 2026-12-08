@@ -1,8 +1,10 @@
 // Import Express
 import express from 'express'
-import cityRoutes from './routes/cityRoutes.js'
+import dotenv from 'dotenv'
+dotenv.config();
 
-//import cities, {findById} from './config/database.js'
+import cityRoutes from './routes/cityRoutes.js'
+import projectRoutes from './routes/projectRoutes.js'
 
 // Import Passport
 //import passport from 'passport'
@@ -11,7 +13,11 @@ import cityRoutes from './routes/cityRoutes.js'
 //import { Strategy as LocalStrategy } from 'passport-local'
 
 // Mongoose
-//import mongoose from 'mongoose'
+import mongoose from 'mongoose'
+
+mongoose.connect(process.env.MONGO_URI)
+    .then(() => console.log("MongoDB Connected"))
+    .catch(err => console.error("MongoDB connection error:", err));
 
 //import userRoutes from './routes/userRoutes.js'
 //import mainRoutes from './routes/mainRoutes.js'
@@ -23,29 +29,12 @@ const PORT = process.env.PORT || 4000
 // Endpoints 
 
 // Parse incoming JSON data
-//app.use(express.json());
+app.use(express.json());
 
 //app.use(passport.initialize())
 
-// app.get('/', (req, res) => {
-//     res.send('Database is running.')
-// })
-
-// app.get('/api/cities', (req, res) => {
-//     res.status(200).json(cities)
-// })
-
-// app.get('/api/cities/:cityId', (req, res) => {
-//     const city = findById(req.params.cityId);
-
-//     if (!city) {
-//         return res.status(404).json({ message: "City not found" })
-//     }
-
-//     return res.status(200).json(city)
-// })
-
 app.use('/', cityRoutes);
+app.use('/', projectRoutes);
 
 app.listen(PORT, () => {
     console.log(`The server is running on http://localhost:${PORT}`)

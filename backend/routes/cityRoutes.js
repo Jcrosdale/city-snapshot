@@ -1,3 +1,5 @@
+// Pull city information
+
 // Import Express
 import express from 'express'
 import cities, {findById} from '../config/database.js'

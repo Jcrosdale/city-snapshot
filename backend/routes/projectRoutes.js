@@ -1,0 +1,49 @@
+// Import
+import express from 'express'
+import Project from '../models/Project.js'
+
+const router = express.Router()
+
+// Endpoints
+
+router.get('/', (req, res) => {
+    res.send('Project is running.')
+})
+
+// Create project
+router.post('/projects', async(req, res) => {
+    try {
+        const project = await Project.create(req.body);
+        console.log(req.body)
+        res.status(201).json(project)
+    } catch (err) {
+        res.status(500).json({ message: err.message })
+    }
+})
+
+// Retrieve all projects
+router.get('/projects', async(req, res) => {
+    try {
+        const projects = await Project.find();
+        res.status(200).json(projects);
+    } catch (err) {
+        res.sendStatus(500).json({ message: err.message })
+    }
+})
+
+// Retrieve single project
+router.get('/projects/:projectId', (req, res) => {
+    res.send
+})
+
+// Update project
+router.put('/projects/:projectId', (req, res) => {
+
+})
+
+// Delete project
+router.delete('/projects/:projectId', (req, res) => {
+
+})
+
+export default router

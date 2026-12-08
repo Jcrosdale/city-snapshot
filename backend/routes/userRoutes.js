@@ -1,16 +1,15 @@
+// Login and registration
+
 import express from 'express'
 const router = express.Router()
-import taskController from '../controllers/taskController.js'
+import authController from '../controllers/auth.js'
 import ensureAuth from '../middleware/auth.js'
+import TaskController from '../controllers/taskController.js'
 
-router.get('/', ensureAuth, taskController.getTasks)
-
-router.post('/createTask', taskController.createTask)
-
-router.put('/markDone', taskController.markDone)
-
-router.put('/markInProgress', taskController.markInProgress)
-
-router.delete('/deleteTask', taskController.deleteTask)
+router.get('/login', authController.getLogin)
+router.post('/login', authController.postLogin)
+router.post('/logout', authController.logout)
+router.get('/registration', authController.getRegistration)
+router.post('/registration', authController.postRegistration)
 
 export default router
