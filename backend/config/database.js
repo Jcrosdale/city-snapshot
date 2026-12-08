@@ -431,4 +431,8 @@ const cities = [
     }
 ]
 
+export const findById = id => {
+    return cities.find(city => city.id === id);
+};
+
 export default cities;
