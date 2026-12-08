@@ -66,8 +66,18 @@ router.put('/projects/:projectId', async (req, res) => {
 });
 
 // Delete project
-router.delete('/projects/:projectId', (req, res) => {
+router.delete('/projects/:projectId', async(req, res) => {
+    try {
+        const project = await Project.findByIdAndDelete(req.params.projectId);
 
-})
+        if (!project) {
+            return res.status(404).json({ message: 'Project not found' });
+        }
+
+        res.status(200).json({ message: 'Project deleted successfully' });
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+});
 
 export default router
