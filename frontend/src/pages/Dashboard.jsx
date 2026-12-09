@@ -1,8 +1,13 @@
 // Imports
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState, useContext } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext';
 
 export default function Dashboard() {
+    // Access user JWT
+    const { token, logout } = useContext(AuthContext);
+    const navigate = useNavigate();
+
     // Store user's project
     const [projects, setProjects] = useState([]);
 
@@ -16,22 +21,39 @@ export default function Dashboard() {
     const [newTitle, setNewTitle] = useState('');
     const [newDescription, setNewDescription] = useState('');
 
+    // Headers for authentication requests
+    const getHeaders = () => ({
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+    });
+
+    // Handle expired or invalid authentication
+    const handleAuthError = () => {
+        logout();
+        navigate('/login')
+    };
+
     const handleCreateProject = async(e) => {
         e.preventDefault();
+        setError('')
 
         try {
             const res = await fetch(`http://localhost:4000/projects`,
                 {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: getHeaders(),
                     body: JSON.stringify({
                         title: newTitle,
                         description: newDescription
                     })
 
             });
+
+            if (res.status === 401) {
+                handleAuthError();
+                return
+            }
+
             if (!res.ok) {
                 throw new Error('Unable to create project.');
             }
@@ -45,7 +67,6 @@ export default function Dashboard() {
             setNewTitle('');
             setNewDescription('');
         } catch (err) {
-            console.error('Error creating projects:', err)
             setError(err.message);
         }
     }
@@ -54,8 +75,15 @@ export default function Dashboard() {
     const handleDeleteProject = async (projectId) => {
         try {
             const res = await fetch(`http://localhost:4000/projects/${projectId}`,
-                { method: 'DELETE' }
+                { method: 'DELETE',
+                    headers: getHeaders()
+                 }
             );
+
+            if (res.status === 401) {
+                handleAuthError();
+                return
+            }
 
             if (!res.ok) {
                 throw new Error('Unable to delete project.');
@@ -63,30 +91,39 @@ export default function Dashboard() {
 
             setProjects(previousProjects => previousProjects.filter(project => project._id !== projectId))
         } catch (err) {
-            console.error('Error deleting project:', err);
             setError(err.message)
         }
     }
     // Fetch projects
     useEffect(() => {
-        fetch('http://localhost:4000/projects')
-            .then(res => {
+        const fetchProjects = async () => {
+            try {
+                if (!token) {
+                    navigate('/login');
+                    return;
+                }
+                
+                const res = await fetch('http://localhost:4000/projects', {
+                    headers: getHeaders()
+                });
+
+                if (res.status === 401) {
+                    handleAuthError();
+                    return
+                }
                 if (!res.ok) {
                     throw new Error('Unable to load projects.');
                 }
-                return res.json();
-            })
-            .then(data => {
+                const data = await res.json()
                 setProjects(data);
-            })
-            .catch(err => {
-                console.error('Error loading projects:', err);
-                setError('Unable to load projects.')
-            })
-            .finally(() => {
+            }catch(err) {
+                setError(err.message)
+            } finally {
                 setLoading(false);
-            });
-    }, []);
+            }
+            };
+         fetchProjects();
+    }, [token]);
 
     return (
         <main>
@@ -124,21 +161,21 @@ export default function Dashboard() {
                 <p>No projects have been created yet.</p>
             )}
 
-            {!loading && !error && projects.map(project => (
+            {!loading && projects.map(project => (
                 <section key={project._id}>
                     <h2>{project.title}</h2>
                     <p>{project.description}</p>
                     <Link to ={`/projects/${project._id}`}>
                         View Project
                     </Link>
+
+                <button
+                    type="button"
+                    onClick={() => handleDeleteProject(project._id)}>
+                    Delete Project
+                </button>
                 </section>
             ))}
-
-            <button
-                type="button"
-                onClick={() => handleDeleteProject(project._id)}>
-                Delete Project
-            </button>
         </main>
     )
 }

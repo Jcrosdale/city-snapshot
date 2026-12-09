@@ -42,7 +42,7 @@ router.get('/projects/:projectId', async(req, res) => {
     try {
         const project = await Project.findOne({
             _id: req.params.projectId,
-            userL req.user.id
+            user: req.user.id
         });
 
         if (!project) {
