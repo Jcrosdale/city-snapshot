@@ -12,6 +12,10 @@ export default function Dashboard() {
     // Store error message
     const [error, setError] = useState('');
 
+    // Store new task
+    const [newTitle, setNewTitle] = useState('');
+    const [newDescription, setNewDescription] = useState('');
+
     // Fetch projects
     useEffect(() => {
         fetch('http://localhost:4000/projects')
