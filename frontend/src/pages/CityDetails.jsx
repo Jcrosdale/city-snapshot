@@ -38,7 +38,33 @@ export default function CityDetails() {
     // Display after load
     return (
         <main>
-            <h1>{city.name}</h1>
+            {/* Overview */}
+            <section>
+                <h1>{city.name}, {city.state}</h1>
+                <h2>City Overview</h2>
+                <p>Population: {city.population.toLocaleString()}</p>
+            </section>
+
+            {/* Housing */}
+            <section>
+                <h2>Housing</h2>
+                <p>
+                    Average Monthly Rent: ${city.housing.averageRent.toLocaleString()}
+                </p>
+                <p>
+                    Median Home Price: ${city.housing.medianHome.toLocaleString()}
+                </p>
+            </section>
+
+            {/* Employment */}
+            <section>
+                <h2>Employment</h2>
+                <p>Employment Rate: {city.employment.rate}</p>
+                <p>
+                    Median Income: ${city.employment.medianIncome.toLocaleString()}
+                </p>
+            </section>
+            
         </main>
     );
 }
