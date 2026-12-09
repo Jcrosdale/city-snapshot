@@ -57,9 +57,9 @@ export default function ProjectDetails() {
 
     // Fetch tasks from project
     useEffect(() => {
-        fetch('http://localhost:4000/projects/:projectId/tasks')
+        fetch(`http://localhost:4000/projects/${projectId}/tasks`)
             .then (res => {
-                if (res.ok) {
+                if (!res.ok) {
                     throw new Error ('Task not found.')
                 }
 

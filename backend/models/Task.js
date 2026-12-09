@@ -5,9 +5,6 @@ const taskSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    description: {
-        type: String,
-    },
     status: {
         type: String,
         enum: ['To Do', 'In Progress', 'Done'],

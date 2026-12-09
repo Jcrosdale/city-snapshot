@@ -8,7 +8,8 @@ const TaskController = {
             const tasks = await Task.find({ project: req.params.projectId })
             res.status(200).json(tasks);
         }catch(err){
-            res.status(500).json({ message: err.message });
+            console.error('Error fetching tasks:', err);
+            res.status(500).json({ message: 'Unable to load tasks.' });
         }
     },
 
