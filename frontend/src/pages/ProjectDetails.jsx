@@ -15,8 +15,43 @@ export default function ProjectDetails() {
     // Store Task info
     const [tasks, setTasks] = useState([]);
 
+    // Store title of a new task
+    const [newTaskTitle, setNewTaskTitle] = useState('');
+
     // Error message
     const [error, setError] = useState('');
+
+    // Create a new task
+    const handleAddTask = async(e) => {
+        e.preventDefault();
+
+        try {
+            const response = await fetch(`http://localhost:4000/projects/${projectId}/tasks`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        title: newTaskTitle
+                    })
+
+            });
+            if (!res.ok) {
+                throw new Error('Unable to create task.');
+            }
+
+            const createdTask = await res.json();
+
+            // Add new task to displayed task list
+            setTasks(previousTasks => [...previousTasks, creattedTask]);
+
+            // Clear input
+            setNewTaskTitle('');
+        } catch (err) {
+            console.error('Error creating task:', err)
+        }
+    }
 
     // Fetch selected project
     useEffect(() => {
