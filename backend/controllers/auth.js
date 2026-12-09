@@ -52,7 +52,7 @@ const authController = {
     },
 
     // Register a new user
-    postRegistration: (req, res) => {
+    postRegistration: async (req, res) => {
         try {
             const {username, email, password } = req.body;
 
@@ -87,6 +87,13 @@ const authController = {
                 }
             })
         } catch (error) {
+            // Handle duplicate username or email
+            if (error.code === 11000) {
+                return res.status(409).json({
+                    message: 'Username or email already exists.'
+                });
+            }
+            
             res.status(400).json({
                 message: error.message || 'Registration failed.'
             });
