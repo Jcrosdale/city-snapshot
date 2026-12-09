@@ -45,7 +45,35 @@ export default function Login() {
         }
     };
 
-    return {
-        
-    }
+    return (
+        <div>
+            <h1>Login to CityFinder</h1>
+
+            <form onSubmit={handleLogin}>
+                <label>Email</label>
+                <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                />
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                />
+
+                {/* Login error */}
+                {error && <p>{error}</p>}
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p>Register for a new account <Link to="/register">Register</Link></p>
+        </div>
+    )
+
 }
