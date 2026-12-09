@@ -41,11 +41,9 @@ const PORT = process.env.PORT || 4000
 //app.use(passport.initialize())
 // Register authentication routes
 app.use('/', userRoutes)
-
+app.use('/', cityRoutes);
 app.use('/', projectRoutes);
 app.use('/', taskRoutes);
-
-app.use('/', cityRoutes);
 
 
 app.listen(PORT, () => {
