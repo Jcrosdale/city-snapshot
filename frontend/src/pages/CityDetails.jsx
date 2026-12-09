@@ -13,12 +13,20 @@ export default function CityDetails() {
 
         // GET request for city
         fetch(`http://localhost:4000/api/cities/${cityId}`)
-            // Convert server response to json
-            .then(res => res.json())
+            .then(res => {
+                // Check if request was successful
+                if (!res.ok) {
+                    throw new Error('City not found.')
+                }
+
+                // Convert response to JSON
+                return res.json()
+            })
+                
             // Return city object in state
-            .then(data => setCity(data))
+            .then(data => {setCity(data)})
             // Display error
-            .catch(err => console.err('Error fetching city:', err))
+            .catch(err => {console.err('Error fetching city:', err)})
 
     }, [cityId]);
 
