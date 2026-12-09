@@ -128,6 +128,13 @@ export default function Dashboard() {
     return (
         <main>
             <h1>Dashboard</h1>
+            <button
+                type="button"
+                onClick={() => {
+                    logout();
+                    navigate('/login')
+                }}
+            >Logout</button>
 
             <h2>Create a New Project</h2>
 
