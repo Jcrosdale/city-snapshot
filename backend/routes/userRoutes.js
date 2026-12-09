@@ -1,15 +1,18 @@
 // Login and registration
 
 import express from 'express'
-const router = express.Router()
 import authController from '../controllers/auth.js'
-import ensureAuth from '../middleware/auth.js'
-import TaskController from '../controllers/taskController.js'
 
-router.get('/login', authController.getLogin)
-router.post('/login', authController.postLogin)
-router.post('/logout', authController.logout)
-router.get('/registration', authController.getRegistration)
+const router = express.Router()
+
+// Register new account
 router.post('/registration', authController.postRegistration)
+
+// Login existing user
+router.post('/login', authController.postLogin)
+
+// Logout by clearing token
+router.post('/logout', authController.logout)
+
 
 export default router
