@@ -2,20 +2,25 @@
 import express from 'express'
 import Project from '../models/Project.js'
 import Task from '../models/Task.js'
+import ensureAuth from '../middleware/auth.js'
 
 const router = express.Router()
 
 // Endpoints
 
-router.get('/', (req, res) => {
-    res.send('Project is running.')
-})
+// Requiring a valid JWT
+router.use('/projects', ensureAuth);
 
 // Create project
 router.post('/projects', async(req, res) => {
     try {
-        const project = await Project.create(req.body);
-        console.log(req.body)
+        const project = await Project.create({
+            title: req.body.title,
+            description: req.body.description,
+            savedCities: req.body.savedCities || [],
+            user: req.user.id
+        });
+        
         res.status(201).json(project)
     } catch (err) {
         res.status(500).json({ message: err.message })
@@ -25,17 +30,20 @@ router.post('/projects', async(req, res) => {
 // Retrieve all projects
 router.get('/projects', async(req, res) => {
     try {
-        const projects = await Project.find();
+        const projects = await Project.find({ user: req.user.id });
         res.status(200).json(projects);
     } catch (err) {
-        res.sendStatus(500).json({ message: err.message })
+        res.status(500).json({ message: err.message })
     }
-})
+});
 
 // Retrieve single project
 router.get('/projects/:projectId', async(req, res) => {
     try {
-        const project = await Project.findById(req.params.projectId);
+        const project = await Project.findOne({
+            _id: req.params.projectId,
+            userL req.user.id
+        });
 
         if (!project) {
             return res.status(404).json({ message: 'Project not found' });
@@ -50,9 +58,17 @@ router.get('/projects/:projectId', async(req, res) => {
 // Update project
 router.put('/projects/:projectId', async (req, res) => {
     try {
-        const project = await Project.findByIdAndUpdate(
-            req.params.projectId,
-            req.body,
+        const project = await Project.findOneAndUpdate(
+            {
+                _id: req.params.projectId,
+                user: req.user.id
+            },
+            {
+                title: req.body.title,
+                description: req.body.description,
+                savedCities: req.body.savedCities
+            },
+            
             { new: true, runValidators: true}
         );
 
@@ -69,14 +85,16 @@ router.put('/projects/:projectId', async (req, res) => {
 // Delete project
 router.delete('/projects/:projectId', async(req, res) => {
     try {
-        const project = await Project.findByIdAndDelete(req.params.projectId);
+        const project = await Project.findOneAndDelete({
+            _id: req.params.projectId,
+            user: req.user.id
+        });
 
         if (!project) {
             return res.status(404).json({ message: 'Project not found' });
         }
 
         await Task.deleteMany({ project: project._id });
-        await Project.findByIdAndDelete(req.params.projectId);
 
         res.status(200).json({ message: 'Project deleted successfully' });
     } catch (err) {
