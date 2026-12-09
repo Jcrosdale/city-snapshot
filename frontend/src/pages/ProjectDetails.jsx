@@ -101,7 +101,7 @@ export default function ProjectDetails() {
     }
 
     // Update handler
-    const handleUpdateProject = async (e) {
+    const handleUpdateProject = async (e) => {
         e.preventDefault();
 
         try {
