@@ -14,7 +14,7 @@ export default function CityDetails() {
     useEffect(() => {
 
         // GET request for city
-        fetch(`http://localhost:4000/api/cities/${cityId}`)
+        fetch(`https:/city-snapshot-backend.onrender.com/api/cities/${cityId}`)
             .then(res => {
                 // Check if request was successful
                 if (!res.ok) {

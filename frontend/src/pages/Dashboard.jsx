@@ -38,7 +38,7 @@ export default function Dashboard() {
         setError('')
 
         try {
-            const res = await fetch(`http://localhost:4000/projects`,
+            const res = await fetch(`https://city-snapshot-backend.onrender.com/api/cities/projects`,
                 {
                     method: 'POST',
                     headers: getHeaders(),
@@ -74,7 +74,7 @@ export default function Dashboard() {
     // Delete handler
     const handleDeleteProject = async (projectId) => {
         try {
-            const res = await fetch(`http://localhost:4000/projects/${projectId}`,
+            const res = await fetch(`https://city-snapshot-backend.onrender.com/api/cities/projects/${projectId}`,
                 { method: 'DELETE',
                     headers: getHeaders()
                  }
@@ -103,7 +103,7 @@ export default function Dashboard() {
                     return;
                 }
                 
-                const res = await fetch('http://localhost:4000/projects', {
+                const res = await fetch('https://city-snapshot-backend.onrender.com/api/cities/projects', {
                     headers: getHeaders()
                 });
 

@@ -47,7 +47,7 @@ export default function ProjectDetails() {
         e.preventDefault();
 
         try {
-            const res = await fetch(`http://localhost:4000/projects/${projectId}/tasks`,
+            const res = await fetch(`https://city-snapshot-backend.onrender.com/api/cities/projects/${projectId}/tasks`,
                 {
                     method: 'POST',
                     headers: getHeaders(),
@@ -85,7 +85,7 @@ export default function ProjectDetails() {
         const endpoint = status === 'Done' ? 'done' : 'in-progress';
 
         try {
-            const res = await fetch(`http://localhost:4000/tasks/${taskId}/${endpoint}`,
+            const res = await fetch(`https://city-snapshot-backend.onrender.com/api/cities/tasks/${taskId}/${endpoint}`,
                 { method: 'PUT',
                     headers: getHeaders()
                 }
@@ -114,7 +114,7 @@ export default function ProjectDetails() {
     // Delete handler
     const handleDeleteTask = async (taskId) => {
         try {
-            const res = await fetch(`http://localhost:4000/tasks/${taskId}`,
+            const res = await fetch(`https://city-snapshot-backend.onrender.com/api/cities/tasks/${taskId}`,
                 { 
                     method: 'DELETE',
                     headers: getHeaders()
@@ -142,7 +142,7 @@ export default function ProjectDetails() {
         e.preventDefault();
 
         try {
-            const res = await fetch(`http://localhost:4000/projects/${projectId}`,
+            const res = await fetch(`https://city-snapshot-backend.onrender.com/api/cities/projects/${projectId}`,
                 {
                     method: 'PUT',
                     headers: getHeaders(),
@@ -183,7 +183,7 @@ export default function ProjectDetails() {
 
             // Request the project using the JWT
             const res = await fetch(
-                `http://localhost:4000/projects/${projectId}`,
+                `https://city-snapshot-backend.onrender.com/api/cities/projects/${projectId}`,
                 { headers: getHeaders() }
             );
 
@@ -210,7 +210,7 @@ export default function ProjectDetails() {
 
     // Fetch cities
     useEffect(() => {
-        fetch('http://localhost:4000/api/cities')
+        fetch('https://city-snapshot-backend.onrender.com/api/cities')
             .then(res => res.json())
             .then(data => setCities(data))
             .catch(err => console.error('Error finding cities.', err))
@@ -223,7 +223,7 @@ export default function ProjectDetails() {
             if (!token) return;
 
             const res = await fetch(
-                `http://localhost:4000/projects/${projectId}/tasks`,
+                `https://city-snapshot-backend.onrender.com/api/cities/projects/${projectId}/tasks`,
                 { headers: getHeaders() }
             );
 

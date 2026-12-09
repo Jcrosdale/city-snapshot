@@ -6,7 +6,7 @@ export default function Cities() {
 
     useEffect(() => {
         // Request data from backend
-        fetch('http://localhost:4000/api/cities')
+        fetch('https://city-snapshot-backend.onrender.com/api/cities')
             .then(res => res.json())
             .then(data => {setCities(data)})
             
