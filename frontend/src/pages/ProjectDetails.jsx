@@ -44,7 +44,7 @@ export default function ProjectDetails() {
     useEffect(() => {
         fetch('http://localhost:4000/api/cities')
             .then(res => res.json())
-            .then(data => setCities(data))
+            .then(data => setCity(data))
             .catch(err => console.error('Error finding cities.', err))
     }, []);
 
@@ -62,7 +62,17 @@ export default function ProjectDetails() {
         <main>
             <h1>{project.title}</h1>
             <p>{project.description}</p>
-            <p>{project.savedCities}</p>
+            <h2>Saved Cities</h2>
+            {project.savedCities.map(cityId => {
+                // Find ID of city who matches saved ID
+                const city = city.find(city => city.id === cityId);
+
+                return (
+                    <p key={cityId}>
+                        {city ? `${city.name}, ${city.state}` : cityId}
+                    </p>
+                )
+            })}
         </main>
     )
 }
