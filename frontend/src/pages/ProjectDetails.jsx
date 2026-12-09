@@ -26,7 +26,7 @@ export default function ProjectDetails() {
         e.preventDefault();
 
         try {
-            const response = await fetch(`http://localhost:4000/projects/${projectId}/tasks`,
+            const res = await fetch(`http://localhost:4000/projects/${projectId}/tasks`,
                 {
                     method: 'POST',
                     headers: {
@@ -44,7 +44,7 @@ export default function ProjectDetails() {
             const createdTask = await res.json();
 
             // Add new task to displayed task list
-            setTasks(previousTasks => [...previousTasks, creattedTask]);
+            setTasks(previousTasks => [...previousTasks, createdTask]);
 
             // Clear input
             setNewTaskTitle('');
