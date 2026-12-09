@@ -180,6 +180,17 @@ export default function ProjectDetails() {
                     <section key={task._id}>
                         <h3>{task.title}</h3>
                         <p>Status: {task.status}</p>
+
+                        <button
+                            type="button"
+                            onClick={() => handleTaskStatus(task._id, 'In Progress')}
+                            >Start</button>
+
+                        <button
+                            type="button"
+                            onClick={() => handleTaskStatus(TaskSignal._id, 'Done')}
+                            > Mark Done
+                        </button>
                     </section>
                 ))
             )
