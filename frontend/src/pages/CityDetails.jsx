@@ -7,6 +7,8 @@ export default function CityDetails() {
     const { cityId } = useParams();
     // Store selected city's info
     const [city, setCity] = useState(null);
+    // Error message
+    const [error, setError] = useState('');
 
     // Fetch selected city
     useEffect(() => {
@@ -26,10 +28,16 @@ export default function CityDetails() {
             // Return city object in state
             .then(data => {setCity(data)})
             // Display error
-            .catch(err => {console.err('Error fetching city:', err)})
+            .catch(err => {
+                console.err('Error fetching city:', err)
+                setError('Unable to load information.')
+            })
 
     }, [cityId]);
 
+    if (error) {
+        return <p>{error}</p>;
+    }
     // Loading message
     if (!city) {
         return <p>Loading city...</p>;
