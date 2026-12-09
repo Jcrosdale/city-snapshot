@@ -138,6 +138,17 @@ export default function ProjectDetails() {
             })}
             {/* Tasks */}
             <h2>Tasks</h2>
+            {/* Form to add a new task */}
+            <form onSubmit={handleAddTask}>
+                <input
+                    type="text"
+                    placeholder="Enter a new research task"
+                    value={newTaskTitle}
+                    onChange={(e) => setNewTaskTitle(e.target.value)}
+                />
+
+                <button type="submit">Add Task</button>
+            </form>
             {tasks.length === 0 ? (
                 <p>No tasks have been added yet.</p>
             ) : (
