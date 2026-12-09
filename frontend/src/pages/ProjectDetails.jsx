@@ -1,10 +1,13 @@
 // Imports
-import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useEffect, useState, useContext } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext';
 
 export default function ProjectDetails() {
     // Access params
     const { projectId } = useParams();
+    const { token, logout } = useContext(AuthContext)
+    const navigate = useNavigate();
 
     // Store project info
     const [project, setProject] = useState(null);
@@ -18,13 +21,25 @@ export default function ProjectDetails() {
     // Store title of a new task
     const [newTaskTitle, setNewTaskTitle] = useState('');
 
-    // Error message
-    const [error, setError] = useState('');
-
     // Edit
     const [isEditing, setIsEditing] = useState(false);
     const [editTitle, setEditTitle] = useState('');
     const [editDescription, setEditDescription] = useState('');
+
+    // Error message
+    const [error, setError] = useState('');
+
+    // JWT for API requests
+    const getHeaders = () => ({
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+    });
+
+    // Handle invalid or expired authenticaiton
+    const handleAuthError = () => {
+        logout();
+        navigate('/login');
+    };
 
     // Create a new task
     const handleAddTask = async(e) => {
@@ -42,6 +57,12 @@ export default function ProjectDetails() {
                     })
 
             });
+
+            if (res.status === 401) {
+                handleAuthError()
+                return
+            }
+
             if (!res.ok) {
                 throw new Error('Unable to create task.');
             }
@@ -54,7 +75,7 @@ export default function ProjectDetails() {
             // Clear input
             setNewTaskTitle('');
         } catch (err) {
-            console.error('Error creating task:', err)
+            setError(err.message)
         }
     }
 
@@ -64,8 +85,15 @@ export default function ProjectDetails() {
 
         try {
             const res = await fetch(`http://localhost:4000/tasks/${taskId}/${endpoint}`,
-                { method: 'PUT'}
+                { method: 'PUT',
+                    headers: getHeaders()
+                }
             );
+
+            if (res.status === 401) {
+                handleAuthError();
+                return;
+            }
 
             if (!res.ok) {
                 throw new Error('Unable to update task status.');
@@ -86,8 +114,16 @@ export default function ProjectDetails() {
     const handleDeleteTask = async (taskId) => {
         try {
             const res = await fetch(`http://localhost:4000/tasks/${taskId}`,
-                { method: 'DELETE' }
+                { 
+                    method: 'DELETE',
+                    headers: getHeaders()
+                 }
             );
+
+            if (res.status === 401) {
+                handleAuthError();
+                return;
+            }
 
             if (!res.ok) {
                 throw new Error('Unable to delete task.');
@@ -108,15 +144,18 @@ export default function ProjectDetails() {
             const res = await fetch(`http://localhost:4000/projects/${projectId}`,
                 {
                     method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: getHeaders(),
                     body: JSON.stringify({
                         title: editTitle,
                         description: editDescription
                     })
                 }
             );
+
+            if (res.status === 401) {
+                handleAuthError();
+                return;
+            }
 
             if (!res.ok) {
                 throw new Error('Unable to update project.');
@@ -127,39 +166,46 @@ export default function ProjectDetails() {
             setProject(updatedProject);
             setIsEditing(false);
         } catch (err) {
-            console.error('Error updating project:', err);
             setError(err.message);
         }
     }
 
     // Fetch selected project
     useEffect(() => {
+    const fetchProject = async () => {
+        try {
+            // Redirect users who are not logged in
+            if (!token) {
+                navigate('/login');
+                return;
+            }
 
-        // GET request for project
-        fetch(`http://localhost:4000/projects/${projectId}`)
-            .then(res => {
-                // Check if request was successful
-                if (!res.ok) {
-                    throw new Error('Project not found.')
-                }
+            // Request the project using the JWT
+            const res = await fetch(
+                `http://localhost:4000/projects/${projectId}`,
+                { headers: getHeaders() }
+            );
 
-                // Convert response to JSON
-                return res.json()
-            })
+            // Handle invalid authentication
+            if (res.status === 401) {
+                handleAuthError();
+                return;
+            }
 
-            // Return project object in state
-            //.then(data => {setProject(data)})
-            .then(data => {
-                console.log('Project received:', data);
-                setProject(data);
-                })
+            if (!res.ok) {
+                throw new Error('Project not found.');
+            }
 
-            // Display error
-            .catch(err => {
-                console.error('Error fetching project', err)
-                setError('Unable to load project.')
-            })
-    }, [projectId]);
+            const data = await res.json();
+            setProject(data);
+
+        } catch (err) {
+            console.error('Error fetching project:', err);
+            setError(err.message);
+        }
+    };
+    fetchProject()
+    }, [projectId, token]);
 
     // Fetch cities
     useEffect(() => {
