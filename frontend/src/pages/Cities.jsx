@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Cities() {
     const [cities, setCities] = useState([]);
@@ -7,10 +8,7 @@ export default function Cities() {
         // Request data from backend
         fetch('http://localhost:4000/api/cities')
             .then(res => res.json())
-            .then(data => {
-                console.log('Cities received:', data)
-                setCities(data)
-            })
+            .then(data => {setCities(data)})
             
             .catch(error => console.error('Error fetching cities:', error));
     }, []);
@@ -21,8 +19,10 @@ export default function Cities() {
 
             {/* Display each city */}
             {cities.map(city => (
-                <div key={city._id || city.id}>
+                <div key={city._id}>
                     <h2>{city.name}</h2>
+                    {/* Making each city clickable */}
+                    <Link to={`/cities/${city.id}`}>View Details</Link>
                 </div>
              ))}
         </main>
