@@ -49,9 +49,7 @@ export default function ProjectDetails() {
             const res = await fetch(`http://localhost:4000/projects/${projectId}/tasks`,
                 {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: getHeaders(),
                     body: JSON.stringify({
                         title: newTaskTitle
                     })
@@ -217,24 +215,35 @@ export default function ProjectDetails() {
 
     // Fetch tasks from project
     useEffect(() => {
-        fetch(`http://localhost:4000/projects/${projectId}/tasks`)
-            .then (res => {
-                if (!res.ok) {
-                    throw new Error ('Task not found.')
-                }
+    const fetchTasks = async () => {
+        try {
+            if (!token) return;
 
-                return res.json()
-            })
-            .then(data => {
-                console.log('Task received:', data);
-                setTasks(data)
-            })
-            // Display error
-            .catch(err => {
-                console.error('Error fetching tasks', err)
-                setError('Unable to load tasks.')
-            })
-    }, [projectId]);
+            const res = await fetch(
+                `http://localhost:4000/projects/${projectId}/tasks`,
+                { headers: getHeaders() }
+            );
+
+            if (res.status === 401) {
+                handleAuthError();
+                return;
+            }
+
+            if (!res.ok) {
+                throw new Error('Unable to load tasks.');
+            }
+
+            const data = await res.json();
+            setTasks(data);
+
+        } catch (err) {
+            console.error('Error fetching tasks:', err);
+            setError(err.message);
+        }
+    };
+
+    fetchTasks();
+}, [projectId, token]);
 
     if (error) {
         return <p>{error}</p>;
