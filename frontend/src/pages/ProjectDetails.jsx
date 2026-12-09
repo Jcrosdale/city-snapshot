@@ -202,8 +202,42 @@ export default function ProjectDetails() {
     // Display
     return (
         <main>
-            <h1>{project.title}</h1>
-            <p>{project.description}</p>
+            {isEditing ? (
+                <form onSubmit={handleUpdateProject}>
+                    <input 
+                        type="text"
+                        value={editTitle}
+                        onChange={(e) => setEditTitle(e.target.value)}
+                        required
+                    />
+
+                    <textarea
+                        value={editDescription}
+                        onChange={(e) => setEditDescription(e.target.value)}
+                        required
+                    />
+
+                    <button
+                    type="button"
+                    onClick={() => setIsEditing(false)}>Cancel</button>
+                </form>
+            ) : (
+                <>
+                    <h1>{project.title}</h1>
+                    <p>{project.description}</p>
+
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setEditTitle(project.title);
+                            setEditDescription(project.description);
+                            setIsEditing(true);
+                        }}
+                    >
+                        Edit Project
+                    </button>
+                </>
+            )}
             <h2>Saved Cities</h2>
             {project.savedCities.map(cityId => {
                 // Find ID of city who matches saved ID
