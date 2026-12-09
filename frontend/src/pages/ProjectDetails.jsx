@@ -43,7 +43,7 @@ export default function ProjectDetails() {
     };
 
     // Create a new task
-    const handleAddTask = async(e) => {
+    const handleAddTask = async (e) => {
         e.preventDefault();
 
         try {
@@ -56,7 +56,7 @@ export default function ProjectDetails() {
                         description: newTaskDescription
                     })
 
-            });
+                });
 
             if (res.status === 401) {
                 handleAuthError()
@@ -86,7 +86,8 @@ export default function ProjectDetails() {
 
         try {
             const res = await fetch(`https://city-snapshot-backend.onrender.com/tasks/${taskId}/${endpoint}`,
-                { method: 'PUT',
+                {
+                    method: 'PUT',
                     headers: getHeaders()
                 }
             );
@@ -102,7 +103,7 @@ export default function ProjectDetails() {
 
             const updatedTask = await res.json();
 
-            setTasks(previousTasks => previousTasks.map(task => 
+            setTasks(previousTasks => previousTasks.map(task =>
                 task._id === taskId ? updatedTask : task
             ));
         } catch (err) {
@@ -115,10 +116,10 @@ export default function ProjectDetails() {
     const handleDeleteTask = async (taskId) => {
         try {
             const res = await fetch(`https://city-snapshot-backend.onrender.com/tasks/${taskId}`,
-                { 
+                {
                     method: 'DELETE',
                     headers: getHeaders()
-                 }
+                }
             );
 
             if (res.status === 401) {
@@ -173,80 +174,85 @@ export default function ProjectDetails() {
 
     // Fetch selected project
     useEffect(() => {
-    const fetchProject = async () => {
-        try {
-            // Redirect users who are not logged in
-            if (!token) {
-                navigate('/login');
-                return;
+        const fetchProject = async () => {
+            try {
+                // Redirect users who are not logged in
+                if (!token) {
+                    navigate('/login');
+                    return;
+                }
+
+                // Request the project using the JWT
+                const res = await fetch(
+                    `https://city-snapshot-backend.onrender.com/projects/${projectId}`,
+                    { headers: getHeaders() }
+                );
+
+                // Handle invalid authentication
+                if (res.status === 401) {
+                    handleAuthError();
+                    return;
+                }
+
+                if (!res.ok) {
+                    throw new Error('Project not found.');
+                }
+
+                const data = await res.json();
+                setProject(data);
+
+            } catch (err) {
+                console.error('Error fetching project:', err);
+                setError(err.message);
             }
-
-            // Request the project using the JWT
-            const res = await fetch(
-                `https://city-snapshot-backend.onrender.com/projects/${projectId}`,
-                { headers: getHeaders() }
-            );
-
-            // Handle invalid authentication
-            if (res.status === 401) {
-                handleAuthError();
-                return;
-            }
-
-            if (!res.ok) {
-                throw new Error('Project not found.');
-            }
-
-            const data = await res.json();
-            setProject(data);
-
-        } catch (err) {
-            console.error('Error fetching project:', err);
-            setError(err.message);
-        }
-    };
-    fetchProject()
+        };
+        fetchProject()
     }, [projectId, token]);
 
     // Fetch cities
     useEffect(() => {
-        fetch('https://city-snapshot-backend.onrender.com')
-            .then(res => res.json())
+        fetch('https://city-snapshot-backend.onrender.com/api/cities')
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error('Unable to load cities.');
+                }
+                return res.json();
+            })
             .then(data => setCities(data))
-            .catch(err => console.error('Error finding cities.', err))
+            .catch(err => console.error('Error finding cities:', err));
     }, []);
 
     // Fetch tasks from project
     useEffect(() => {
-    const fetchTasks = async () => {
-        try {
-            if (!token) return;
+        const fetchTasks = async () => {
+            try {
+                if (!token) return;
 
-            const res = await fetch(
-                `https://city-snapshot-backend.onrender.com/projects/${projectId}/tasks`,
-                { headers: getHeaders() }
-            );
+                const res = await fetch(
+                    `https://city-snapshot-backend.onrender.com/projects/${projectId}/tasks`,
+                    { headers: getHeaders() }
+                );
 
-            if (res.status === 401) {
-                handleAuthError();
-                return;
+                if (res.status === 401) {
+                    handleAuthError();
+                    return;
+                }
+
+                if (!res.ok) {
+                    throw new Error('Unable to load tasks.');
+                }
+
+                const data = await res.json();
+                setTasks(data);
+
+            } catch (err) {
+                console.error('Error fetching tasks:', err);
+                setError(err.message);
             }
+        };
 
-            if (!res.ok) {
-                throw new Error('Unable to load tasks.');
-            }
-
-            const data = await res.json();
-            setTasks(data);
-
-        } catch (err) {
-            console.error('Error fetching tasks:', err);
-            setError(err.message);
-        }
-    };
-
-    fetchTasks();
-}, [projectId, token]);
+        fetchTasks();
+    }, [projectId, token]);
 
     if (error) {
         return <p>{error}</p>;
@@ -262,7 +268,7 @@ export default function ProjectDetails() {
         <main>
             {isEditing ? (
                 <form onSubmit={handleUpdateProject}>
-                    <input 
+                    <input
                         type="text"
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}
@@ -278,8 +284,8 @@ export default function ProjectDetails() {
                     <button type="submit">Save Changes</button>
 
                     <button
-                    type="button"
-                    onClick={() => setIsEditing(false)}>Cancel</button>
+                        type="button"
+                        onClick={() => setIsEditing(false)}>Cancel</button>
                 </form>
             ) : (
                 <>
@@ -321,10 +327,10 @@ export default function ProjectDetails() {
                 />
 
                 <textarea
-                        placeholder="Task description"
-                        value={newTaskDescription}
-                        onChange={(e) => setNewTaskDescription(e.target.value)}
-                    />
+                    placeholder="Task description"
+                    value={newTaskDescription}
+                    onChange={(e) => setNewTaskDescription(e.target.value)}
+                />
 
                 <button type="submit">Add Task</button>
             </form>
@@ -340,23 +346,23 @@ export default function ProjectDetails() {
                         <button
                             type="button"
                             onClick={() => handleTaskStatus(task._id, 'In Progress')}
-                            >Start</button>
+                        >Start</button>
 
                         <button
                             type="button"
                             onClick={() => handleTaskStatus(task._id, 'Done')}
-                            > Mark Done
+                        > Mark Done
                         </button>
 
                         <button
-                        type="button"
-                        onClick={() => handleDeleteTask(task._id)}>
+                            type="button"
+                            onClick={() => handleDeleteTask(task._id)}>
                             Delete
                         </button>
                     </section>
                 ))
             )
-            
+
             }
         </main>
     )
