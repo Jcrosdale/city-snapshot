@@ -8,6 +8,7 @@ dotenv.config();
 import cityRoutes from './routes/cityRoutes.js'
 import projectRoutes from './routes/projectRoutes.js'
 import taskRoutes from './routes/taskRoutes.js'
+import userRoutes from './routes/userRoutes.js'
 
 // Import Passport
 //import passport from 'passport'
@@ -22,7 +23,6 @@ mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log("MongoDB Connected"))
     .catch(err => console.error("MongoDB connection error:", err));
 
-//import userRoutes from './routes/userRoutes.js'
 //import mainRoutes from './routes/mainRoutes.js'
 
 const app = express()
@@ -43,6 +43,9 @@ const PORT = process.env.PORT || 4000
 app.use('/', cityRoutes);
 app.use('/', projectRoutes);
 app.use('/', taskRoutes);
+
+// Register authentication routes
+app.use('/', userRoutes)
 
 app.listen(PORT, () => {
     console.log(`The server is running on http://localhost:${PORT}`)
