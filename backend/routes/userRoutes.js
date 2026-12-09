@@ -6,7 +6,7 @@ import authController from '../controllers/auth.js'
 const router = express.Router()
 
 // Register new account
-router.post('/registration', authController.postRegistration)
+router.post('/register', authController.postRegistration)
 
 // Login existing user
 router.post('/login', authController.postLogin)

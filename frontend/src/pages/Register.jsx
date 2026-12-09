@@ -21,7 +21,7 @@ export default function Register() {
         setError('');
 
         try {
-            const res = await fetch('https://city-snapshot-backend.onrender.com/api/cities/registration', {
+            const res = await fetch('https://city-snapshot-backend.onrender.com/api/cities/register', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
