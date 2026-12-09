@@ -49,6 +49,24 @@ export default function Dashboard() {
             setError(err.message);
         }
     }
+
+    // Delete handler
+    const handleDeleteProject = async (projectId) => {
+        try {
+            const res = await fetch(`http://localhost:4000/projects/${projectId}`,
+                { method: 'DELETE' }
+            );
+
+            if (!res.ok) {
+                throw new Error('Unable to delete project.');
+            }
+
+            setProjects(previousProjects => previousProjects.filter(project => project._id !== projectId))
+        } catch (err) {
+            console.error('Error deleting project:', err);
+            setError(err.message)
+        }
+    }
     // Fetch projects
     useEffect(() => {
         fetch('http://localhost:4000/projects')
