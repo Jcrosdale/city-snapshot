@@ -21,6 +21,11 @@ export default function ProjectDetails() {
     // Error message
     const [error, setError] = useState('');
 
+    // Edit
+    const [isEditing, setIsEditing] = useState(false);
+    const [editTitle, setEditTitle] = useState('');
+    const [editDescription, setEditDescription] = useState('');
+
     // Create a new task
     const handleAddTask = async(e) => {
         e.preventDefault();
@@ -92,6 +97,38 @@ export default function ProjectDetails() {
         } catch (err) {
             console.error('Error deleting task:', err);
             setError(err.message)
+        }
+    }
+
+    // Update handler
+    const handleUpdateProject = async (e) {
+        e.preventDefault();
+
+        try {
+            const res = await fetch(`http://localhost:4000/projects/${projectId}`,
+                {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        title: editTitle,
+                        description: editDescription
+                    })
+                }
+            );
+
+            if (!res.ok) {
+                throw new Error('Unable to update project.');
+            }
+
+            const updatedProject = await res.json();
+
+            setProject(updatedProject);
+            setIsEditing(false);
+        } catch (err) {
+            console.error('Error updating project:', err);
+            setError(err.message);
         }
     }
 
