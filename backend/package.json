@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/Jcrosdale/city-snapshot#readme",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "ejs": "^7.0.2",
