@@ -16,7 +16,7 @@ export default function Register() {
     const navigate = useNavigate();
 
     // Submit registration credentials
-    const handleRegistration = async (e) => {
+    const handleRegister = async (e) => {
         e.preventDefault();
         setError('');
 
