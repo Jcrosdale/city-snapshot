@@ -29,7 +29,7 @@ export default function CityDetails() {
             .then(data => {setCity(data)})
             // Display error
             .catch(err => {
-                console.err('Error fetching city:', err)
+                console.error('Error fetching city:', err)
                 setError('Unable to load information.')
             })
 
