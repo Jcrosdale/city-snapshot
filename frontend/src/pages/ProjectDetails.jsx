@@ -20,6 +20,7 @@ export default function ProjectDetails() {
 
     // Store title of a new task
     const [newTaskTitle, setNewTaskTitle] = useState('');
+    const [newTaskDescription, setNewTaskDescription] = useState('');
 
     // Edit
     const [isEditing, setIsEditing] = useState(false);
@@ -51,7 +52,8 @@ export default function ProjectDetails() {
                     method: 'POST',
                     headers: getHeaders(),
                     body: JSON.stringify({
-                        title: newTaskTitle
+                        title: newTaskTitle,
+                        description: newTaskDescription
                     })
 
             });
@@ -72,6 +74,7 @@ export default function ProjectDetails() {
 
             // Clear input
             setNewTaskTitle('');
+            setNewTaskDescription('');
         } catch (err) {
             setError(err.message)
         }
@@ -317,6 +320,12 @@ export default function ProjectDetails() {
                     onChange={(e) => setNewTaskTitle(e.target.value)}
                 />
 
+                <textarea
+                        placeholder="Task description"
+                        value={newTaskDescription}
+                        onChange={(e) => setNewTaskDescription(e.target.value)}
+                    />
+
                 <button type="submit">Add Task</button>
             </form>
             {tasks.length === 0 ? (
@@ -325,6 +334,7 @@ export default function ProjectDetails() {
                 tasks.map(task => (
                     <section key={task._id}>
                         <h3>{task.title}</h3>
+                        <p>{task.description}</p>
                         <p>Status: {task.status}</p>
 
                         <button
