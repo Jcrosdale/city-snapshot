@@ -10,7 +10,7 @@ export default function ProjectDetails() {
     const [project, setProject] = useState(null);
 
     // Store city info
-    const [city, setCity] = useState([]);
+    const [cities, setCities] = useState([]);
 
     // Error message
     const [error, setError] = useState('');
@@ -31,11 +31,15 @@ export default function ProjectDetails() {
             })
 
             // Return project object in state
-            .then(data => {setProject(data)})
+            //.then(data => {setProject(data)})
+            .then(data => {
+                console.log('Project received:', data);
+                setProject(data);
+                })
 
             // Display error
             .catch(err => {
-                console.err('Error fetching project', err)
+                console.error('Error fetching project', err)
                 setError('Unable to load project.')
             })
     }, [projectId]);
@@ -44,7 +48,7 @@ export default function ProjectDetails() {
     useEffect(() => {
         fetch('http://localhost:4000/api/cities')
             .then(res => res.json())
-            .then(data => setCity(data))
+            .then(data => setCities(data))
             .catch(err => console.error('Error finding cities.', err))
     }, []);
 
@@ -65,11 +69,11 @@ export default function ProjectDetails() {
             <h2>Saved Cities</h2>
             {project.savedCities.map(cityId => {
                 // Find ID of city who matches saved ID
-                const city = city.find(city => city.id === cityId);
+                const matchingCity = cities.find(item => item.id === cityId);
 
                 return (
                     <p key={cityId}>
-                        {city ? `${city.name}, ${city.state}` : cityId}
+                        {matchingCity ? `${matchingCity.name}, ${matchingCity.state}` : cityId}
                     </p>
                 )
             })}
