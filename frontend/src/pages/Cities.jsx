@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import CityCard from '../components/CityCard'
 
 export default function Cities() {
     const [cities, setCities] = useState([]);
@@ -19,12 +19,8 @@ export default function Cities() {
 
             {/* Display each city */}
             {cities.map(city => (
-                <div key={city._id}>
-                    <h2>{city.name}</h2>
-                    {/* Making each city clickable */}
-                    <Link to={`/cities/${city.id}`}>View Details</Link>
-                </div>
-             ))}
+                <CityCard key={city._id} city={city} />
+            ))}
         </main>
     );
 }
