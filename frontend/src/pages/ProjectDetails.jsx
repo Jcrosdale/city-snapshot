@@ -296,7 +296,7 @@ export default function ProjectDetails() {
                 </>
             )}
             <h2>Saved Cities</h2>
-            {project.savedCities.map(cityId => {
+            {(project.savedCities || []).map(cityId => {
                 // Find ID of city who matches saved ID
                 const matchingCity = cities.find(item => item.id === cityId);
 

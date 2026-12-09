@@ -39,13 +39,14 @@ const PORT = process.env.PORT || 4000
 
 
 //app.use(passport.initialize())
+// Register authentication routes
+app.use('/', userRoutes)
 
-app.use('/', cityRoutes);
 app.use('/', projectRoutes);
 app.use('/', taskRoutes);
 
-// Register authentication routes
-app.use('/', userRoutes)
+app.use('/', cityRoutes);
+
 
 app.listen(PORT, () => {
     console.log(`The server is running on http://localhost:${PORT}`)
