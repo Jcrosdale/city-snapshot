@@ -16,6 +16,39 @@ export default function Dashboard() {
     const [newTitle, setNewTitle] = useState('');
     const [newDescription, setNewDescription] = useState('');
 
+    const handleCreateProject = async(e) => {
+        e.preventDefault();
+
+        try {
+            const res = await fetch(`http://localhost:4000/projects`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        title: newTitle,
+                        description: newDescription
+                    })
+
+            });
+            if (!res.ok) {
+                throw new Error('Unable to create project.');
+            }
+
+            const createdProject = await res.json();
+
+            // Add new task to displayed task list
+            setProjects(previousProjects => [...previousProjects, createdProject]);
+
+            // Clear input
+            setNewTitle('');
+            setNewDescription('');
+        } catch (err) {
+            console.error('Error creating projects:', err)
+            setError(err.message);
+        }
+    }
     // Fetch projects
     useEffect(() => {
         fetch('http://localhost:4000/projects')
