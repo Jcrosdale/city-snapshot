@@ -11,5 +11,26 @@ export default function Dashboard() {
 
     // Store error message
     const [error, setError] = useState('');
+
+    // Fetch projects
+    useEffect(() => {
+        fetch('http://localhost:4000/projects')
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error('Unable to load projects.');
+                }
+                return res.json();
+            })
+            .then(data => {
+                setProjects(data);
+            })
+            .catch(err => {
+                console.err('Error loading projects:', err);
+                setError('Unable to load projects.')
+            })
+            .finally(() => {
+                setLoading(false);
+            });
+    }, []);
 }
 
