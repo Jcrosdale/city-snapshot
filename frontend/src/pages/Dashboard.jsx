@@ -25,7 +25,7 @@ export default function Dashboard() {
                 setProjects(data);
             })
             .catch(err => {
-                console.err('Error loading projects:', err);
+                console.error('Error loading projects:', err);
                 setError('Unable to load projects.')
             })
             .finally(() => {
@@ -41,14 +41,14 @@ export default function Dashboard() {
             {loading && <p>Loading projects...</p>}
 
             {/* Error message */}
-            {err && <p>{err}</p>}
+            {error && <p>{error}</p>}
 
             {/* Project display */}
             {!loading && !error && projects.length === 0 && (
                 <p>No projects have been created yet.</p>
             )}
 
-            {!loading && !error && projects.map(project => {
+            {!loading && !error && projects.map(project => (
                 <section key={project._id}>
                     <h2>{project.title}</h2>
                     <p>{project.description}</p>
@@ -56,7 +56,7 @@ export default function Dashboard() {
                         View Project
                     </Link>
                 </section>
-            })}
+            ))}
         </main>
     )
 }
