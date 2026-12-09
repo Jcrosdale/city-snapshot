@@ -101,6 +101,21 @@ export default function ProjectDetails() {
                     </p>
                 )
             })}
+            {/* Tasks */}
+            <h2>Tasks</h2>
+            {tasks.length === 0 ? (
+                <p>No tasks have been added yet.</p>
+            ) : (
+                tasks.map(task => {
+                    <section key={task._id}>
+                        <h3>{task.title}</h3>
+                        <p>{task.description}</p>
+                        <p>Status: {task.status}</p>
+                    </section>
+                })
+            )
+            
+            }
         </main>
     )
 }
