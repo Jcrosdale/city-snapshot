@@ -30,7 +30,7 @@ const verifyProjectOwner = async (req, res, next) => {
 // Verify task
 const verifyTaskOwner = async (req, res, next) => {
     try {
-        const ptask = await Task.findById(req.params.taskId);
+        const task = await Task.findById(req.params.taskId);
 
         if (!task) {
             return res.status(404).json({ message: 'Task not found.' })
@@ -56,7 +56,7 @@ router.get('/projects/:projectId/tasks', verifyProjectOwner, TaskController.getT
 
 router.post('/projects/:projectId/tasks', verifyProjectOwner, TaskController.createTask);
 
-router.put('/tasks/:taskId/done', TaskController.markDone);
+router.put('/tasks/:taskId/done', verifyTaskOwner, TaskController.markDone);
 
 router.put('/tasks/:taskId/in-progress', verifyTaskOwner, TaskController.markInProgress);
 
