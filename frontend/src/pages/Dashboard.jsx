@@ -133,6 +133,12 @@ export default function Dashboard() {
                     </Link>
                 </section>
             ))}
+
+            <button
+                type="button"
+                onClick={() => handleDeleteProject(project._id)}>
+                Delete Project
+            </button>
         </main>
     )
 }
