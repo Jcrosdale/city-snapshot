@@ -32,5 +32,32 @@ export default function Dashboard() {
                 setLoading(false);
             });
     }, []);
+
+    return (
+        <main>
+            <h1>Dashboard</h1>
+
+            {/* Loading message */}
+            {loading && <p>Loading projects...</p>}
+
+            {/* Error message */}
+            {err && <p>{err}</p>}
+
+            {/* Project display */}
+            {!loading && !error && projects.length === 0 && (
+                <p>No projects have been created yet.</p>
+            )}
+
+            {!loading && !error && projects.map(project => {
+                <section key={project._id}>
+                    <h2>{project.title}</h2>
+                    <p>{project.description}</p>
+                    <Link to ={`/projects/${project._id}`}>
+                        View Project
+                    </Link>
+                </section>
+            })}
+        </main>
+    )
 }
 
