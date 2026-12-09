@@ -77,6 +77,24 @@ export default function ProjectDetails() {
         }
     }
 
+    // Delete handler
+    const handleDeleteTask = async (taskId) => {
+        try {
+            const res = await fetch(`http://localhost:4000/tasks/${taskId}`,
+                { method: 'DELETE' }
+            );
+
+            if (!res.ok) {
+                throw new Error('Unable to delete task.');
+            }
+
+            setTasks(previousTasks => previousTasks.filter(task => task._id !== taskId))
+        } catch (err) {
+            console.error('Error deleting task:', err);
+            setError(err.message)
+        }
+    }
+
     // Fetch selected project
     useEffect(() => {
 
