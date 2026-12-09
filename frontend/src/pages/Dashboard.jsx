@@ -2,6 +2,7 @@
 import { useEffect, useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import ProjectCard from '../components/ProjectCard';
 
 export default function Dashboard() {
     // Access user JWT
@@ -169,19 +170,11 @@ export default function Dashboard() {
             )}
 
             {!loading && projects.map(project => (
-                <section key={project._id}>
-                    <h2>{project.title}</h2>
-                    <p>{project.description}</p>
-                    <Link to ={`/projects/${project._id}`}>
-                        View Project
-                    </Link>
-
-                <button
-                    type="button"
-                    onClick={() => handleDeleteProject(project._id)}>
-                    Delete Project
-                </button>
-                </section>
+                <ProjectCard
+                    key={project._id}
+                    project={project}
+                    onDelete={handleDeleteProject}
+                />
             ))}
         </main>
     )
