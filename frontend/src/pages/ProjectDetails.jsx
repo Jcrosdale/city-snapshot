@@ -58,11 +58,11 @@ export default function ProjectDetails() {
         const endpoint = status === 'Done' ? 'done' : 'in-progress';
 
         try {
-            const response = await fetch(`http://localhost:4000/tasks/${taskId}/${endpoint}`,
+            const res = await fetch(`http://localhost:4000/tasks/${taskId}/${endpoint}`,
                 { method: 'PUT'}
             );
 
-            if (!response.ok) {
+            if (!res.ok) {
                 throw new Error('Unable to update task status.');
             }
 
@@ -188,7 +188,7 @@ export default function ProjectDetails() {
 
                         <button
                             type="button"
-                            onClick={() => handleTaskStatus(TaskSignal._id, 'Done')}
+                            onClick={() => handleTaskStatus(task._id, 'Done')}
                             > Mark Done
                         </button>
                     </section>
