@@ -12,6 +12,9 @@ export default function ProjectDetails() {
     // Store city info
     const [cities, setCities] = useState([]);
 
+    // Store Task info
+    const [tasks, setTasks] = useState([]);
+
     // Error message
     const [error, setError] = useState('');
 
@@ -51,6 +54,27 @@ export default function ProjectDetails() {
             .then(data => setCities(data))
             .catch(err => console.error('Error finding cities.', err))
     }, []);
+
+    // Fetch tasks from project
+    useEffect(() => {
+        fetch('http://localhost:4000/projects/:projectId/tasks')
+            .then (res => {
+                if (res.ok) {
+                    throw new Error ('Task not found.')
+                }
+
+                return res.json()
+            })
+            .then(data => {
+                console.log('Task received:', data);
+                setTasks(data)
+            })
+            // Display error
+            .catch(err => {
+                console.error('Error fetching tasks', err)
+                setError('Unable to load tasks.')
+            })
+    }, [projectId]);
 
     if (error) {
         return <p>{error}</p>;
