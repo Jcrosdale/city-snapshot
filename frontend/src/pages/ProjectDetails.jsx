@@ -53,6 +53,30 @@ export default function ProjectDetails() {
         }
     }
 
+    // Handler for status
+    const handleTaskStatus = async (taskId, status) => {
+        const endpoint = status === 'Done' ? 'done' : 'in-progress';
+
+        try {
+            const response = await fetch(`http://localhost:4000/tasks/${taskId}/${endpoint}`,
+                { method: 'PUT'}
+            );
+
+            if (!response.ok) {
+                throw new Error('Unable to update task status.');
+            }
+
+            const updatedTask = await res.json();
+
+            setTasks(previousTasks => previousTasks.map(task => 
+                task._id === taskId ? updatedTask : task
+            ));
+        } catch (err) {
+            console.error('Error updating task status:', err)
+            setError(err.message);
+        }
+    }
+
     // Fetch selected project
     useEffect(() => {
 
