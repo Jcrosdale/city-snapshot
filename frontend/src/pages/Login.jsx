@@ -19,7 +19,7 @@ export default function Login() {
         setError('');
 
         try {
-            const res = await fetch('https://city-snapshot-backend.onrender.com/api/cities/login', {
+            const res = await fetch('https://city-snapshot-backend.onrender.com/login', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
