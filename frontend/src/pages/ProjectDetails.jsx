@@ -217,6 +217,8 @@ export default function ProjectDetails() {
                         required
                     />
 
+                    <button type="submit">Save Changes</button>
+
                     <button
                     type="button"
                     onClick={() => setIsEditing(false)}>Cancel</button>
