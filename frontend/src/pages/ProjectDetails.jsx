@@ -9,6 +9,9 @@ export default function ProjectDetails() {
     // Store project info
     const [project, setProject] = useState(null);
 
+    // Store city info
+    const [city, setCity] = useState([]);
+
     // Error message
     const [error, setError] = useState('');
 
@@ -16,7 +19,7 @@ export default function ProjectDetails() {
     useEffect(() => {
 
         // GET request for project
-        fetch(`http://localhost:5173/projects/${projectId}`)
+        fetch(`http://localhost:4000/projects/${projectId}`)
             .then(res => {
                 // Check if request was successful
                 if (!res.ok) {
@@ -36,5 +39,31 @@ export default function ProjectDetails() {
                 setError('Unable to load project.')
             })
     }, [projectId]);
+
+    // Fetch cities
+    useEffect(() => {
+        fetch('http://localhost:4000/api/cities')
+            .then(res => res.json())
+            .then(data => setCities(data))
+            .catch(err => console.error('Error finding cities.', err))
+    }, []);
+
+    if (error) {
+        return <p>{error}</p>;
+    }
+
+    // Loading message
+    if (!project) {
+        return <p>Loading project...</p>;
+    }
+
+    // Display
+    return (
+        <main>
+            <h1>{project.title}</h1>
+            <p>{project.description}</p>
+            <p>{project.savedCities}</p>
+        </main>
+    )
 }
 
