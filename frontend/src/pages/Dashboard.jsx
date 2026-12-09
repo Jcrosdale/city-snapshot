@@ -74,6 +74,27 @@ export default function Dashboard() {
         <main>
             <h1>Dashboard</h1>
 
+            <h2>Create a New Project</h2>
+
+            {/* Form to add a new task */}
+            <form onSubmit={handleCreateProject}>
+                <input
+                    type="text"
+                    placeholder="Project title"
+                    value={newTitle}
+                    onChange={(e) => setNewTitle(e.target.value)}
+                    required
+                />
+                <textarea
+                placeholder="Project description"
+                value={newDescription}
+                onChange={(e) => setNewDescription(e.target.value)}
+                required
+                />
+
+                <button type="submit">Create Project</button>
+            </form>
+
             {/* Loading message */}
             {loading && <p>Loading projects...</p>}
 
