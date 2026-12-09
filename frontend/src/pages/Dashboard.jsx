@@ -103,7 +103,7 @@ export default function Dashboard() {
                     return;
                 }
                 
-                const res = await fetch('https://city-snapshot-backend.onrender.com/api/cities/projects', {
+                const res = await fetch('https://city-snapshot-backend.onrender.com/projects', {
                     headers: getHeaders()
                 });
 
