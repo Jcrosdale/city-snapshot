@@ -19,7 +19,19 @@ export default function CityDetails() {
             .then(data => setCity(data))
             // Display error
             .catch(err => console.err('Error fetching city:', err))
-            
+
     }, [cityId]);
+
+    // Loading message
+    if (!city) {
+        return <p>Loading city...</p>;
+    }
+
+    // Display after load
+    return (
+        <main>
+            <h1>{city.name}</h1>
+        </main>
+    );
 }
 
