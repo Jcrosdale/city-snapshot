@@ -15,6 +15,37 @@ export default function Login() {
 
     // Submit login credentials
     const handleLogin = async (e) => {
+        e.preventDefault();
+        setError('');
+
+        try {
+            const res = await fetch('http://localhost:4000/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application.json'
+                },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                throw new Error(data.message || 'Login failed.');
+            }
+
+            // Save JWT and user info
+            localStorage.setItem('token', data.token);
+            setToken(data.token);
+            setUser(data.user);
+
+            // Navigate to dashboard after login
+            navigate('/dashboard')
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
+    return {
         
     }
 }
