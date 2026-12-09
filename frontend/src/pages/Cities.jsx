@@ -5,7 +5,7 @@ export default function Cities() {
 
     useEffect(() => {
         // Request data from backend
-        fetch('https://localhost:4000/api/cities')
+        fetch('http://localhost:4000/api/cities')
             .then(res => res.json())
             .then(data => {
                 console.log('Cities received:', data)

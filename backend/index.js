@@ -1,6 +1,8 @@
 // Import Express
 import express from 'express'
 import dotenv from 'dotenv'
+import cors from 'cors'
+
 dotenv.config();
 
 import cityRoutes from './routes/cityRoutes.js'
@@ -25,12 +27,16 @@ mongoose.connect(process.env.MONGO_URI)
 
 const app = express()
 
+app.use(cors());
+
+// Parse incoming JSON data
+app.use(express.json());
+
+
 const PORT = process.env.PORT || 4000
 
 // Endpoints 
 
-// Parse incoming JSON data
-app.use(express.json());
 
 //app.use(passport.initialize())
 
