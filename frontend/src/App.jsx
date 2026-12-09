@@ -7,10 +7,11 @@ import ProjectDetails from './pages/ProjectDetails.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Cities from './pages/Cities.jsx';
+import { AuthProvider } from './context/AuthContext';
 
 function App() {
     return (
-        <BrowserRouter>
+        <AuthProvider>
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/dashboard" element={<Dashboard />} />
@@ -20,7 +21,7 @@ function App() {
                 <Route path="/register" element={<Register />} />
                 <Route path="/cities" element={<Cities />} />
             </Routes>
-        </BrowserRouter>
+        </AuthProvider>
     );
 }
 
