@@ -209,6 +209,12 @@ export default function ProjectDetails() {
                             onClick={() => handleTaskStatus(task._id, 'Done')}
                             > Mark Done
                         </button>
+
+                        <button
+                        type="button"
+                        onClick={() => handleDeleteTask(task._id)}>
+                            Delete
+                        </button>
                     </section>
                 ))
             )
